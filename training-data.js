@@ -39,6 +39,15 @@ const trainingVideoData = {
       source: "YouTube",
       youtubeId: "r0wEiFrr6mI",
       active: true
+    },
+    {
+      id: "trench-safety-5-foot-rule-spoil-piles-ladders",
+      title: "Trench Safety: 5 Foot Rule, Spoil Piles and Ladders",
+      description: "Trench safety basics covering the 5-foot protective system rule, 2-foot spoil pile setback, safe access at 4 feet, and daily competent person inspections. Shallower trenches also require protection if a cave-in hazard exists.",
+      category: "Excavation",
+      source: "KP2 Safety Consulting (YouTube; AI-generated or altered media)",
+      youtubeId: "lCndJbIovQ0",
+      active: true
     }
   ]
 };
