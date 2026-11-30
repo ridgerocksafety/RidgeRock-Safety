@@ -2,153 +2,157 @@
 
 /*
   Ridge Rock Safety Hub v1.3 — Training Video Library.
-  Data-driven YouTube embeds. Thumbnail click plays inline;
-  Watch Video opens a large modal. Only one player is active.
+  The same search, categories, clear filters and responsive layout as
+  Toolbox Talks / SDS, plus inline and popup YouTube playback.
 */
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof trainingVideoData === "undefined") return;
-  const data = trainingVideoData;
-  const $ = id => document.getElementById(id);
-  const layout = $("videoLayout");
-  const grid = $("videoGrid");
-  const categories = $("videoCategories");
-  const search = $("videoSearch");
-  const empty = $("videoEmpty");
-  const dialog = $("videoDialog");
-  const dialogFrame = $("videoDialogFrame");
-  const closeDialog = $("videoDialogClose");
-  if (![layout,grid,categories,search,empty,dialog,dialogFrame,closeDialog].every(Boolean)) return;
+  const data=trainingVideoData;
+  const $=id=>document.getElementById(id);
+  const layout=$("videoLayout"), sidebar=$("videoSidebar"), grid=$("videoGrid");
+  const categories=$("videoCategories"), search=$("videoSearch");
+  const clearFilters=$("videoClearFilters"), clearSearch=$("videoClearSearch");
+  const filterToggle=$("videoFilterToggle"), filterLabel=$("videoFilterLabel");
+  const results=$("videoResults"), browse=$("videoBrowse"), backTop=$("videoBackTop");
+  const empty=$("videoEmpty"), dialog=$("videoDialog");
+  const dialogFrame=$("videoDialogFrame"), closeDialog=$("videoDialogClose");
+  if (![layout,sidebar,grid,categories,search,clearFilters,clearSearch,
+    filterToggle,filterLabel,results,browse,backTop,empty,dialog,dialogFrame,closeDialog].every(Boolean)) return;
 
-  const escapeHTML = value => String(value ?? "")
+  const safe=value=>String(value??"")
     .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
     .replaceAll('"',"&quot;").replaceAll("'","&#039;");
-  const validId = id => typeof id === "string" && /^[A-Za-z0-9_-]{11}$/.test(id);
-  const allVideos = (data.videos || [])
-    .filter(v => v && v.active !== false && validId(v.youtubeId) && v.title)
-    .map(v=>({...v, category:v.category||"General Safety"}));
-  const orderedCategories = [...new Set([...(data.categories || []), ...allVideos.map(v=>v.category)])];
-  let category = "all";
-  let query = "";
-  let inlineId = null;
-  let view = "cards";
-  try {
-    const saved = localStorage.getItem("ridgeRock-v13-view-videos");
-    if (saved === "compact" || saved === "cards") view = saved;
-  } catch (_) {}
-
-  const thumb = id => "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-  const embed = (id, autoplay=false) =>
-    "https://www.youtube-nocookie.com/embed/" + id +
-    "?rel=0&playsinline=1" + (autoplay ? "&autoplay=1" : "");
-  const player = (id, title) =>
-    '<iframe src="' + embed(id,true) + '" title="' + escapeHTML(title) +
+  const validId=id=>typeof id==="string" && /^[A-Za-z0-9_-]{11}$/.test(id);
+  const videos=(data.videos||[])
+    .filter(v=>v && v.active!==false && v.title && v.id && validId(v.youtubeId))
+    .map(v=>({...v,category:v.category||"General Safety"}));
+  const topics=[...new Set([...(data.categories||[]),...videos.map(v=>v.category)])];
+  let category="all", query="",inlineId=null;
+  let view="cards";
+  try{const saved=localStorage.getItem("ridgeRock-v13-view-videos");if(["cards","compact"].includes(saved))view=saved;}catch(_){}
+  const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollTo=element=>element?.scrollIntoView({behavior:motionOK?"smooth":"instant",block:"start"});
+  const thumb=id=>"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+  const embed=id=>"https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1&autoplay=1";
+  const player=v=>'<iframe src="'+embed(v.youtubeId)+'" title="'+safe(v.title)+
     '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-
-  function filtered() {
-    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    return allVideos.filter(v =>
-      (category === "all" || v.category === category) &&
-      words.every(word => [v.title,v.description,v.category,v.source,v.id].join(" ").toLowerCase().includes(word))
-    );
-  }
-
-  function renderCategories(){
-    const cats = ["all",...orderedCategories];
-    categories.innerHTML = cats.map(c=>{
-      const active = c === category;
-      const count = c === "all" ? allVideos.length : allVideos.filter(v=>v.category===c).length;
-      return '<button class="category-card '+(active?'is-selected':'')+
-        '" type="button" data-category="'+escapeHTML(c)+
-        '" aria-pressed="'+active+'"><span class="category-card-name">'+
-        escapeHTML(c === "all"?"All Videos":c)+'</span><span class="category-card-count"><strong>'+
-        count+'</strong></span></button>';
+  const filtered=()=>{
+    const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return videos.filter(v=>(category==="all"||v.category===category)&&
+      terms.every(term=>[v.title,v.description,v.source,v.category,v.id].join(" ").toLowerCase().includes(term)));
+  };
+  function updateCategories(){
+    categories.innerHTML=["all",...topics].map(c=>{
+      const count=c==="all"?videos.length:videos.filter(v=>v.category===c).length;
+      return '<button class="v13-category-option" type="button" data-category="'+safe(c)+
+        '" aria-pressed="'+String(c===category)+'"><span>'+
+        safe(c==="all"?"All Videos":c)+'</span><span class="v13-category-count">'+count+'</span></button>';
     }).join("");
+    clearFilters.disabled=category==="all"&&!query.trim();
+    clearSearch.hidden=!search.value;
+    filterLabel.textContent=category==="all"?"All Video Categories":category;
   }
-
-  function renderVideos(){
-    const rows = filtered();
-    $("videoTotal").textContent = String(allVideos.length);
-    $("videoResultsTitle").textContent = category==="all"?"All Training Videos":category;
-    $("videoResultsDescription").textContent = allVideos.length===0
-      ? "Videos will be added here as they are approved."
-      : rows.length+" video"+(rows.length===1?"":"s")+" found.";
-    grid.innerHTML=rows.map(v=>{
-      const isInline = inlineId === v.id;
-      const frame = isInline
-        ? '<div class="v13-video-inline">'+player(v.youtubeId,v.title)+'</div>'
-        : '<button class="v13-video-thumb" type="button" data-action="inline" data-video="'+escapeHTML(v.id)+'" aria-label="Play '+escapeHTML(v.title)+' inline"><img src="'+thumb(v.youtubeId)+'" alt="" loading="lazy"><span class="v13-video-play" aria-hidden="true">▶</span></button>';
-      return '<article class="v13-video-card'+(isInline?' is-inline-playing':'')+'">'+frame+
-        '<div class="v13-video-info"><h3>'+escapeHTML(v.title)+'</h3>'+
-        '<p>'+escapeHTML(v.description||"Instructional safety training video.")+'</p>'+
-        '<div class="v13-video-footer"><span class="v13-video-category">'+escapeHTML(v.category)+'</span>'+
-        (isInline?'<button class="v13-video-action" type="button" data-action="close-inline">Close Preview</button>':'')+
-        '<button class="v13-video-action" type="button" data-action="popup" data-video="'+escapeHTML(v.id)+'">Watch Video ⛶</button>'+
-        '</div></div></article>';
-    }).join("");
-    empty.hidden=rows.length>0;
-    const noVideos=allVideos.length===0;
-    empty.querySelector("h3").textContent=noVideos?"Training Videos Coming Soon":"No Matching Videos";
-    empty.querySelector("p").textContent=noVideos
-      ? "This part of the Safety Hub is still being developed. Instructional videos, equipment demonstrations, and safe work procedures will be added as they become available and are reviewed by the Safety Department."
-      : "Try another search or choose a different category.";
+  function videoCard(v){
+    const playing=inlineId===v.id;
+    const display=playing
+      ? '<div class="v13-video-inline">'+player(v)+'</div>'
+      : '<button class="v13-video-thumb" type="button" data-action="inline" data-id="'+safe(v.id)+
+        '" aria-label="Play '+safe(v.title)+' inline"><img src="'+thumb(v.youtubeId)+
+        '" loading="lazy" alt=""><span class="v13-video-play" aria-hidden="true">▶</span></button>';
+    return '<article class="v13-video-card'+(playing?' is-inline-playing':'')+'">'+display+
+      '<div class="v13-video-info"><h3>'+safe(v.title)+'</h3>'+
+      '<p>'+safe(v.description||"Instructional safety video.")+'</p>'+
+      '<div class="v13-video-footer"><span class="v13-video-category">'+safe(v.category)+'</span>'+
+      (playing?'<button class="v13-video-action" type="button" data-action="stop-inline">Close Preview</button>':'')+
+      '<button class="v13-video-action" type="button" data-action="popup" data-id="'+safe(v.id)+
+      '">Watch Video ⛶</button></div></div></article>';
+  }
+  function render(){
+    updateCategories();
     layout.classList.toggle("is-compact",view==="compact");
     $("videoCards").setAttribute("aria-pressed",String(view==="cards"));
     $("videoCompact").setAttribute("aria-pressed",String(view==="compact"));
+    $("videoTotal").textContent=String(videos.length);
+    $("videoResultsTitle").textContent=category==="all"?"All Training Videos":category;
+    const entries=filtered();
+    $("videoResultsDescription").textContent=videos.length===0
+      ? "Videos will be added as they are approved."
+      : entries.length+" video"+(entries.length===1?"":"s")+" found"+(query?" for \""+query+"\"":"")+".";
+    grid.innerHTML=entries.map(videoCard).join("");
+    empty.hidden=entries.length>0;
+    empty.querySelector("h3").textContent=videos.length===0?"Training Videos Coming Soon":"No Matching Videos";
+    empty.querySelector("p").textContent=videos.length===0
+      ? "This part of the Safety Hub is still being developed. Instructional videos, equipment demonstrations, and safe work procedures will be added as they become available and are reviewed by the Safety Department."
+      : "Try another search or select All Video Categories.";
   }
+  const closeFilters=()=>{
+    sidebar.classList.remove("categories-open");
+    filterToggle.setAttribute("aria-expanded","false");
+  };
+  function setCategory(c){
+    category=c;inlineId=null;closeFilters();render();
+    requestAnimationFrame(()=>scrollTo(results));
+  }
+  function resetFilters(){
+    query="";category="all";search.value="";inlineId=null;closeFilters();render();
+    requestAnimationFrame(()=>scrollTo(results));
+  }
+  categories.addEventListener("click",event=>{
+    const btn=event.target.closest("button[data-category]");
+    if(btn)setCategory(btn.dataset.category);
+  });
+  search.addEventListener("input",()=>{query=search.value;inlineId=null;render();});
+  search.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&query){query="";search.value="";inlineId=null;render();}
+    if(event.key==="Enter"){event.preventDefault();search.blur();scrollTo(results);}
+  });
+  clearSearch.addEventListener("click",()=>{query="";search.value="";inlineId=null;render();search.focus();});
+  clearFilters.addEventListener("click",resetFilters);
+  filterToggle.addEventListener("click",()=>{
+    const open=sidebar.classList.toggle("categories-open");
+    filterToggle.setAttribute("aria-expanded",String(open));
+  });
 
-  const stopPopup=()=>{dialogFrame.replaceChildren();};
-  function openPopup(v) {
-    inlineId=null;renderVideos(); // stop any existing inline video
+  function stopPlayer(){dialogFrame.replaceChildren();}
+  function openPopup(v){
+    inlineId=null;render();
     $("videoDialogTitle").textContent=v.title;
-    $("videoDialogDescription").textContent=
-      (v.description||"")+(v.source?" · Source: "+v.source:"");
-    dialogFrame.innerHTML=player(v.youtubeId,v.title);
+    $("videoDialogDescription").textContent=(v.description||"")+(v.source?" · Source: "+v.source:"");
+    dialogFrame.innerHTML=player(v);
     if(typeof dialog.showModal==="function")dialog.showModal();
     else dialog.setAttribute("open","");
   }
-  closeDialog.addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("close",stopPopup);
-  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
-
   grid.addEventListener("click",event=>{
     const btn=event.target.closest("button[data-action]");
     if(!btn)return;
     const action=btn.dataset.action;
-    if(action==="close-inline"){inlineId=null;renderVideos();return;}
-    const video=allVideos.find(v=>String(v.id)===btn.dataset.video);
-    if(!video)return;
-    if(action==="inline"){
-      inlineId=video.id===inlineId?null:video.id;
-      renderVideos();
-    }else if(action==="popup")openPopup(video);
+    if(action==="stop-inline"){inlineId=null;render();return;}
+    const v=videos.find(item=>String(item.id)===btn.dataset.id);
+    if(!v)return;
+    if(action==="inline"){inlineId=inlineId===v.id?null:v.id;render();}
+    if(action==="popup")openPopup(v);
   });
+  closeDialog.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("close",stopPlayer);
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
 
-  categories.addEventListener("click",event=>{
-    const btn=event.target.closest("button[data-category]");
-    if(!btn)return;
-    category=btn.dataset.category;
-    inlineId=null;
-    renderCategories();renderVideos();
-    const sidebar=$("videoSidebar");
-    sidebar.classList.remove("categories-open");
-    $("videoFilterToggle").setAttribute("aria-expanded","false");
-  });
-  search.addEventListener("input",()=>{
-    query=search.value;inlineId=null;renderVideos();
-  });
-
-  const filterToggle=$("videoFilterToggle");
-  filterToggle.addEventListener("click",()=>{
-    const open=$("videoSidebar").classList.toggle("categories-open");
-    filterToggle.setAttribute("aria-expanded",String(open));
-  });
-  $("videoCards").addEventListener("click",()=>changeView("cards"));
-  $("videoCompact").addEventListener("click",()=>changeView("compact"));
-  function changeView(next){
-    view=next;inlineId=null;renderVideos();
+  function setView(next){
+    view=next;inlineId=null;render();
     try{localStorage.setItem("ridgeRock-v13-view-videos",view);}catch(_){}
   }
+  $("videoCards").addEventListener("click",()=>setView("cards"));
+  $("videoCompact").addEventListener("click",()=>setView("compact"));
+
+  let scrolling=false;
+  const refreshTop=()=>backTop.classList.toggle("is-visible",browse.getBoundingClientRect().top<-370);
+  window.addEventListener("scroll",()=>{
+    if(scrolling)return;
+    scrolling=true;
+    requestAnimationFrame(()=>{refreshTop();scrolling=false;});
+  },{passive:true});
+  window.addEventListener("resize",refreshTop);
+  backTop.addEventListener("click",()=>{closeFilters();scrollTo(browse);});
   const updated=$("lastUpdated");
   if(updated)updated.textContent="Last updated: "+data.lastUpdated;
-  renderCategories();renderVideos();
+  render();refreshTop();
 });
