@@ -70,9 +70,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const lastUpdated = $("lastUpdated");
   if (lastUpdated && actualData.lastUpdated) lastUpdated.textContent = "Last updated: " + actualData.lastUpdated;
   const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const scrollToElement = element => {
-    if (!element) return;
-    element.scrollIntoView({behavior:motionOK ? "smooth" : "auto",block:"start"});
+  // Desktop: position the results heading under the sticky header.
+  // Mobile: position the Browse Topics panel under the sticky header.
+  const isMobileLayout = () => window.matchMedia("(max-width: 820px)").matches;
+  const scrollTarget = () => isMobileLayout() ? sidebar : heading;
+  const targetScrollY = () => {
+    const header = document.querySelector(".site-header");
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    return Math.max(0,Math.round(
+      window.scrollY + scrollTarget().getBoundingClientRect().top - headerHeight - 12
+    ));
+  };
+  let pendingScrollCleanup = null;
+  const finishPreviousScroll = () => {
+    if (pendingScrollCleanup) pendingScrollCleanup();
+  };
+  const holdResultsIfNeeded = () => {
+    finishPreviousScroll();
+    if (window.scrollY > targetScrollY() + 40) {
+      items.style.minHeight = items.getBoundingClientRect().height + "px";
+    }
+  };
+  const scrollToLibraryTop = () => {
+    const y=targetScrollY();
+    if (!motionOK || Math.abs(window.scrollY-y)<4) {
+      window.scrollTo({top:y,behavior:"auto"});
+      items.style.minHeight="";
+      return;
+    }
+    let done=false;
+    let fallback;
+    const cleanup=()=>{
+      if(done)return;
+      done=true;
+      window.removeEventListener("scrollend",cleanup);
+      window.clearTimeout(fallback);
+      items.style.minHeight="";
+      pendingScrollCleanup=null;
+    };
+    pendingScrollCleanup=cleanup;
+    window.addEventListener("scrollend",cleanup,{once:true});
+    fallback=window.setTimeout(cleanup,1200);
+    window.scrollTo({top:y,behavior:"smooth"});
   };
   const closeFilters = () => {
     sidebar.classList.remove("categories-open");
@@ -114,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const label=isTalks ? "Open Talk":"Open SDS";
     const meta=!isTalks ? '<span class="v13-compact-manufacturer">'+safe(x.manufacturer)+'</span>' : "";
     return '<article class="v13-compact-row'+(current?' is-current':'')+'">'+
-      '<span class="v13-compact-number">'+(isTalks?code(x.number):'SDS '+code(x.number))+'</span>'+
+      '<span class="v13-compact-number'+(isTalks?'':' v13-sds-number')+'">'+(isTalks?code(x.number):'SDS '+code(x.number))+'</span>'+
       '<div class="v13-compact-label"><span class="v13-compact-title" title="'+safe(x.title)+'">'+safe(x.title)+'</span>'+
       (current?'<span class="v13-current-tag">Current Talk</span>':'')+meta+'</div>'+
       '<span class="v13-compact-category">'+safe(x.category)+'</span>'+
@@ -134,17 +173,29 @@ document.addEventListener("DOMContentLoaded", () => {
       '<p>'+safe(p.description)+'</p></div>'+
       anchor("Open Complete Package",pdf(p.fileName),true)+'</article>';
   };
+  const hint = document.querySelector("#libraryCategories .v13-category-hint");
+  const updateScrollHint = () => {
+    if (!hint) return;
+    const hasMore = categoryList.scrollHeight > categoryList.clientHeight + 3 &&
+      categoryList.scrollTop + categoryList.clientHeight < categoryList.scrollHeight - 4;
+    hint.classList.toggle("is-hidden",!hasMore);
+  };
   function renderCategories(){
-    const categoryScroll = categoryList.scrollTop;
-    categoryList.innerHTML=['all',...categories].map(c=>{
-      const isAll=c==='all';
-      const label=isAll?(isTalks?'All Talks':'All SDS'):c;
-      const amount=isAll?dataItems.length:dataItems.filter(x=>x.category===c).length;
-      return '<button type="button" class="v13-category-option" aria-pressed="'+
-        String(c===selectedCategory)+'" data-category="'+safe(c)+'"><span>'+
-        safe(label)+'</span><span class="v13-category-count">'+amount+'</span></button>';
-    }).join("");
-    categoryList.scrollTop = categoryScroll;
+    // Counts and category names are constant; do not replace the buttons
+    // on every keystroke. Preserve focus, list scroll, and visual stability.
+    if (!categoryList.children.length) {
+      categoryList.innerHTML=['all',...categories].map(c=>{
+        const isAll=c==='all';
+        const label=isAll?(isTalks?'All Talks':'All SDS'):c;
+        const amount=isAll?dataItems.length:dataItems.filter(x=>x.category===c).length;
+        return '<button type="button" class="v13-category-option" data-category="'+safe(c)+'"><span>'+
+          safe(label)+'</span><span class="v13-category-count">'+amount+'</span></button>';
+      }).join("");
+    }
+    categoryList.querySelectorAll("button[data-category]").forEach(button=>{
+      button.setAttribute("aria-pressed",String(button.dataset.category===selectedCategory));
+    });
+    updateScrollHint();
     const active=selectedCategory!=="all"||Boolean(query.trim());
     clearFilters.disabled=!active;
     filterLabel.textContent=selectedCategory==="all"
@@ -180,37 +231,19 @@ document.addEventListener("DOMContentLoaded", () => {
       '<p>Try another search or select All Categories.</p></div>';
   }
   const categoryFrame = $("libraryCategories");
-  function afterFilterChange(wasOpen) {
-    // Retain the previous list height during the scroll animation,
-    // preventing the page from suddenly snapping upward when a long
-    // category is replaced with a much shorter one.
-    const navigate = () => requestAnimationFrame(()=>scrollToElement(heading));
-    if (wasOpen && motionOK && window.matchMedia("(max-width: 820px)").matches) {
-      const completed = e => {
-        if (e.target !== categoryFrame || e.propertyName !== "max-height") return;
-        categoryFrame.removeEventListener("transitionend", completed);
-        navigate();
-      };
-      categoryFrame.addEventListener("transitionend", completed);
-    } else {
-      navigate();
-    }
-    window.setTimeout(()=>{items.style.minHeight = "";}, motionOK ? 560 : 0);
-  }
   function setCategory(category){
-    const wasOpen=sidebar.classList.contains("categories-open");
-    items.style.minHeight = items.getBoundingClientRect().height+"px";
+    holdResultsIfNeeded();
     selectedCategory=category;
     closeFilters();
     render();
-    afterFilterChange(wasOpen);
+    requestAnimationFrame(scrollToLibraryTop);
   }
   function resetAll(scroll=false){
-    const wasOpen=sidebar.classList.contains("categories-open");
-    if(scroll)items.style.minHeight = items.getBoundingClientRect().height+"px";
+    if(scroll) holdResultsIfNeeded();
     selectedCategory="all";query="";search.value="";
-    closeFilters();render();
-    if(scroll)afterFilterChange(wasOpen);
+    closeFilters();
+    render();
+    if(scroll) requestAnimationFrame(scrollToLibraryTop);
   }
 
   categoryList.addEventListener("click",event=>{
@@ -222,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   search.addEventListener("keydown",event=>{
     if(event.key==="Escape" && query){search.value="";query="";render();}
-    if(event.key==="Enter"){event.preventDefault();search.blur();scrollToElement(heading);}
+    if(event.key==="Enter"){event.preventDefault();search.blur();scrollToLibraryTop();}
   });
   clearSearch.addEventListener("click",()=>{
     query="";search.value="";render();search.focus();
@@ -232,7 +265,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const open=sidebar.classList.toggle("categories-open");
     filterToggle.setAttribute("aria-expanded",String(open));
   });
-  cardsButton.addEventListener("click",()=>setView("cards"));
+  categoryList.addEventListener("scroll",updateScrollHint,{passive:true});
+  categoryFrame.addEventListener("transitionend",event=>{
+    if(event.target===categoryFrame) updateScrollHint();
+  });
+  const oldToggle=filterToggle;
+  oldToggle.addEventListener("click",()=>requestAnimationFrame(updateScrollHint));
+  window.addEventListener("resize",updateScrollHint,{passive:true});
+    cardsButton.addEventListener("click",()=>setView("cards"));
   compactButton.addEventListener("click",()=>setView("compact"));
   function setView(next){
     view=next;render();
@@ -251,7 +291,8 @@ document.addEventListener("DOMContentLoaded", () => {
   },{passive:true});
   window.addEventListener("resize",refreshBackToTop);
   backTop.addEventListener("click",()=>{
-    closeFilters();scrollToElement(librarySection);
+    closeFilters();
+    scrollToLibraryTop();
   });
   render();
   refreshBackToTop();
