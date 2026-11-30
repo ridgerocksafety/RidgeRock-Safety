@@ -25,14 +25,15 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="toolbox-library.css">
   <link rel="stylesheet" href="library-v13.css">
+  <link rel="stylesheet" href="library-v13-fixes.css">
 
   <script src="data.js" defer></script>
-  <script src="toolbox-library.js" defer></script>
+  
   <script src="library-v13.js" defer></script>
   <script src="navigation.js" defer></script>
 </head>
 
-<body>
+<body class="v13-page">
 
   <!-- HEADER -->
   <header class="site-header">
@@ -168,228 +169,74 @@
           </p>
         </div>
 
-        <a
-          class="button button-light"
-          href="https://forms.cloud.microsoft/r/Q3wMn0mKvE"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Talk Documentation <span aria-hidden="true">↗</span>
-        </a>
+        <a class="button button-light" href="index.html#toolbox">← Back to Current Talk</a>
 
       </div>
     </section>
 
 
-    <!-- TOOLBOX TALK LIBRARY -->
-    <section class="section library-section">
+    
+    <section class="section library-section v13-library-section" id="libraryBrowse">
       <div class="shell">
-
         <div class="library-summary">
-
           <div>
             <p class="eyebrow">Browse the Archive</p>
-
             <h2>Find the right safety topic fast.</h2>
-
-            <p>
-              Search by number, title, category,
-              description, or keyword.
-            </p>
+            <p>Search by talk number, topic, or keyword.</p>
           </div>
-
           <div class="library-total">
-            <strong id="libraryTotal">0</strong>
-            <span>talks available</span>
+            <strong id="libraryTotal">0</strong><span>talks available</span>
           </div>
-
         </div>
 
-
-        <!-- SEARCH -->
-        <div
-          class="library-search-area"
-          id="librarySearchArea"
-        >
-
-          <form
-            class="library-search-wrap"
-            id="librarySearchForm"
-            role="search"
-          >
-
-            <label
-              class="sr-only"
-              for="librarySearch"
-            >
-              Search toolbox talks
-            </label>
-
-            <span
-              class="library-search-icon"
-              aria-hidden="true"
-            >
-              ⌕
-            </span>
-
-            <input
-              id="librarySearch"
-              type="search"
-              placeholder="Search toolbox talks..."
-              autocomplete="off"
-              aria-autocomplete="list"
-              aria-controls="librarySuggestions"
-              aria-expanded="false"
-            >
-
-            <div
-              class="library-search-actions"
-              id="librarySearchActions"
-              aria-hidden="true"
-            >
-
-              <button
-                class="library-clear-search"
-                id="libraryClearSearch"
-                type="button"
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-
-              <button
-                class="library-search-button"
-                id="librarySearchButton"
-                type="submit"
-              >
-                Search
-              </button>
-
+        <div class="v13-layout" id="libraryLayout">
+          <aside class="v13-sidebar" id="librarySidebar" aria-label="Toolbox Talk search and category filters">
+            <div class="v13-topic-head">
+              <h2>Browse Topics</h2>
+              <button class="v13-clear" type="button" id="libraryClearFilters" disabled>Clear Filters</button>
             </div>
-
-          </form>
-
-
-          <!-- AUTOCOMPLETE SUGGESTIONS -->
-          <div
-            class="library-suggestions"
-            id="librarySuggestions"
-            role="listbox"
-            aria-label="Toolbox Talk suggestions"
-          ></div>
-
-
-          <p
-            class="library-search-status"
-            id="librarySearchStatus"
-            aria-live="polite"
-          ></p>
-
-        </div>
-
-
-        <!-- CATEGORIES -->
-        <div
-          class="category-section"
-          id="categorySection"
-        >
-
-          <div class="category-header">
-
-            <div>
-              <h2>Browse by Category</h2>
-
-              <p>
-                View all talks or choose a category
-                to filter the archive.
-              </p>
+            <div class="v13-search" role="search">
+              <label for="librarySearch">Search toolbox talks</label>
+              <span class="v13-search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="librarySearch" placeholder="Search talks..." autocomplete="off">
+              <button class="v13-search-clear" type="button" id="libraryClearSearch" aria-label="Clear search" hidden>×</button>
             </div>
-
-            <button
-              class="category-reset"
-              id="categoryReset"
-              type="button"
-              hidden
-            >
-              Clear Category
+            <button class="v13-filter-toggle" id="libraryFilterToggle" type="button" aria-expanded="false" aria-controls="libraryCategories">
+              <span id="libraryFilterLabel">All Categories</span>
             </button>
+            <div class="v13-category-frame" id="libraryCategories">
+              <div class="v13-category-list" id="libraryCategoryList" aria-label="Toolbox Talk categories"></div>
+              <p class="v13-category-hint">↓ Scroll for more categories</p>
+            </div>
+          </aside>
 
-          </div>
-
-          <div
-            class="category-grid"
-            id="categoryGrid"
-            aria-label="Toolbox Talk categories"
-          ></div>
-
+          <section class="v13-results" id="libraryResults" aria-label="Toolbox Talk results">
+            <div class="v13-library-heading">
+              <div>
+                <p class="eyebrow">Toolbox Talk Archive</p>
+                <h2 id="libraryResultsTitle">All Toolbox Talks</h2>
+                <p id="libraryResultsCount" role="status" aria-live="polite">Loading library...</p>
+              </div>
+              <div class="v13-view-switch" role="group" aria-label="Choose library view">
+                <button id="libraryCardsButton" type="button" aria-pressed="true">▦ Cards</button>
+                <button id="libraryCompactButton" type="button" aria-pressed="false">☷ Compact</button>
+              </div>
+            </div>
+            <div class="v13-documentation">
+              <div>
+                <strong>Finished this week's Toolbox Talk?</strong>
+                <p>Document crew attendance and completion.</p>
+              </div>
+              <a class="button button-primary" target="_blank" rel="noopener noreferrer" href="https://forms.cloud.microsoft/r/Q3wMn0mKvE">Talk Documentation <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="v13-items" id="libraryItems" aria-live="off"></div>
+          </section>
         </div>
-
-
-        <!-- RESULTS -->
-        <div
-          class="library-results-heading"
-          id="libraryResults"
-        >
-
-          <div>
-            <p
-              class="eyebrow"
-              id="resultsEyebrow"
-            >
-              Toolbox Talk Archive
-            </p>
-
-            <h2 id="resultsTitle">
-              All Toolbox Talks
-            </h2>
-
-            <p id="resultsDescription">
-              Browse all Toolbox Talks from newest to oldest.
-            </p>
-          </div>
-
-        </div>
-
-
-        <div
-          class="talk-grid"
-          id="libraryTalkGrid"
-          aria-live="polite"
-        ></div>
-
-
-        <div
-          class="empty-state"
-          id="libraryEmptyState"
-          hidden
-        >
-          <h3>No Toolbox Talks found</h3>
-
-          <p>
-            Try a different search term or safety category.
-          </p>
-        </div>
-
       </div>
     </section>
+    <button class="v13-top-button" type="button" id="libraryBackTop" aria-label="Back to library search and filters">↑ Back to Filters</button>
 
   </main>
-
-
-  <!-- FLOATING BACK TO CATEGORIES -->
-  <button
-    class="back-to-categories"
-    id="backToCategories"
-    type="button"
-    aria-label="Back to Toolbox Talk categories"
-  >
-    <span aria-hidden="true">↑</span>
-
-    <span class="back-to-categories-text">
-      Back to Categories
-    </span>
-  </button>
-
 
   <!-- FOOTER -->
   <footer class="site-footer">
