@@ -48,6 +48,15 @@ const trainingVideoData = {
       source: "KP2 Safety Consulting (YouTube; AI-generated or altered media)",
       youtubeId: "lCndJbIovQ0",
       active: true
+    },
+    {
+      id: "backing-safety",
+      title: "Backing Safety",
+      description: "Safety training for backing vehicles and equipment on the jobsite, with a focus on preventing backing incidents.",
+      category: "Vehicle Safety",
+      source: "YouTube",
+      youtubeId: "hu-imqTgJms",
+      active: true
     }
   ]
 };
