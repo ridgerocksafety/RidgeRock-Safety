@@ -42,16 +42,14 @@
     href="sds-library.css"
   >
   <link rel="stylesheet" href="library-v13.css">
+  <link rel="stylesheet" href="library-v13-fixes.css">
 
   <script
     src="sds-data.js"
     defer
   ></script>
 
-  <script
-    src="sds-library.js"
-    defer
-  ></script>
+  
   <script src="library-v13.js" defer></script>
 
   <script
@@ -61,7 +59,7 @@
 </head>
 
 
-<body>
+<body class="v13-page">
 
   <!-- HEADER -->
   <header class="site-header">
@@ -212,317 +210,62 @@
     </section>
 
 
-    <!-- COMPLETE PACKAGE -->
-    <section class="section sds-package-section">
-
+    
+    <section class="section sds-library-section v13-library-section" id="libraryBrowse">
       <div class="shell">
-
-        <div class="complete-package-card">
-
-          <div class="complete-package-content">
-
-            <div class="complete-package-icon" aria-hidden="true">
-              SDS
-            </div>
-
-            <div>
-              <p class="eyebrow">
-                Complete Collection
-              </p>
-
-              <h2 id="completePackageTitle">
-                Complete Ridge Rock SDS Package
-              </h2>
-
-              <p id="completePackageDescription">
-                View the complete Ridge Rock SDS collection
-                and chemical inventory in one document.
-              </p>
-            </div>
-
-          </div>
-
-          <a
-            class="button button-primary"
-            id="completePackageButton"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open Complete Package
-            <span aria-hidden="true">↗</span>
-          </a>
-
-        </div>
-
-
-        <!-- BROWSING TIP -->
-        <div class="sds-browse-tip">
-
-          <span
-            class="sds-browse-tip-icon"
-            aria-hidden="true"
-          >
-            i
-          </span>
-
-          <div>
-            <strong>
-              Looking for a specific SDS?
-            </strong>
-
-            <p>
-              Search by product or manufacturer below,
-              or browse by category to quickly find the
-              sheet you need.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- LIBRARY -->
-    <section class="section sds-library-section">
-
-      <div class="shell">
-
-        <!-- SUMMARY -->
         <div class="sds-library-summary">
-
           <div>
-            <p class="eyebrow">
-              Browse the Library
-            </p>
-
-            <h2>
-              Find the right SDS fast.
-            </h2>
-
-            <p>
-              Search by product, manufacturer,
-              category, or keyword.
-            </p>
+            <p class="eyebrow">Browse the Library</p>
+            <h2>Find the right SDS fast.</h2>
+            <p>Search by product, manufacturer, or keyword.</p>
           </div>
-
           <div class="sds-library-total">
-
-            <strong id="sdsLibraryTotal">
-              0
-            </strong>
-
-            <span>
-              SDS available
-            </span>
-
+            <strong id="libraryTotal">0</strong><span>SDS available</span>
           </div>
-
         </div>
 
-
-        <!-- SEARCH -->
-        <div
-          class="sds-search-area"
-          id="sdsSearchArea"
-        >
-
-          <form
-            class="sds-search-wrap"
-            id="sdsSearchForm"
-            role="search"
-          >
-
-            <label
-              class="sr-only"
-              for="sdsSearch"
-            >
-              Search Safety Data Sheets
-            </label>
-
-            <span
-              class="sds-search-icon"
-              aria-hidden="true"
-            >
-              ⌕
-            </span>
-
-            <input
-              id="sdsSearch"
-              type="search"
-              placeholder="Search SDS library..."
-              autocomplete="off"
-              aria-autocomplete="list"
-              aria-controls="sdsSuggestions"
-              aria-expanded="false"
-            >
-
-            <div
-              class="sds-search-actions"
-              id="sdsSearchActions"
-              aria-hidden="true"
-            >
-
-              <button
-                class="sds-clear-search"
-                id="sdsClearSearch"
-                type="button"
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-
-              <button
-                class="sds-search-button"
-                type="submit"
-              >
-                Search
-              </button>
-
+        <div class="v13-layout" id="libraryLayout">
+          <aside class="v13-sidebar" id="librarySidebar" aria-label="SDS search and category filters">
+            <div class="v13-topic-head">
+              <h2>Browse Topics</h2>
+              <button class="v13-clear" type="button" id="libraryClearFilters" disabled>Clear Filters</button>
             </div>
-
-          </form>
-
-
-          <!-- AUTOCOMPLETE -->
-          <div
-            class="sds-suggestions"
-            id="sdsSuggestions"
-            role="listbox"
-            aria-label="SDS suggestions"
-          ></div>
-
-
-          <p
-            class="sds-search-status"
-            id="sdsSearchStatus"
-            aria-live="polite"
-          ></p>
-
-        </div>
-
-
-        <!-- CATEGORIES -->
-        <div
-          class="sds-category-section"
-          id="sdsCategorySection"
-        >
-
-          <div class="sds-category-header">
-
-            <div>
-              <h2>
-                Browse by Category
-              </h2>
-
-              <p>
-                View all SDS or choose a category
-                to filter the library.
-              </p>
+            <div class="v13-search" role="search">
+              <label for="librarySearch">Search safety data sheets</label>
+              <span class="v13-search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="librarySearch" placeholder="Search SDS..." autocomplete="off">
+              <button class="v13-search-clear" type="button" id="libraryClearSearch" aria-label="Clear search" hidden>×</button>
             </div>
-
-            <button
-              class="sds-category-reset"
-              id="sdsCategoryReset"
-              type="button"
-              hidden
-            >
-              Clear Category
+            <button class="v13-filter-toggle" id="libraryFilterToggle" type="button" aria-expanded="false" aria-controls="libraryCategories">
+              <span id="libraryFilterLabel">All Categories</span>
             </button>
+            <div class="v13-category-frame" id="libraryCategories">
+              <div class="v13-category-list" id="libraryCategoryList" aria-label="SDS categories"></div>
+              <p class="v13-category-hint">↓ Scroll for more categories</p>
+            </div>
+          </aside>
 
-          </div>
-
-
-          <div
-            class="sds-category-grid"
-            id="sdsCategoryGrid"
-            aria-label="SDS categories"
-          ></div>
-
+          <section class="v13-results" id="libraryResults" aria-label="SDS results">
+            <div class="v13-library-heading">
+              <div>
+                <p class="eyebrow">SDS Library</p>
+                <h2 id="libraryResultsTitle">All Safety Data Sheets</h2>
+                <p id="libraryResultsCount" role="status" aria-live="polite">Loading library...</p>
+              </div>
+              <div class="v13-view-switch" role="group" aria-label="Choose library view">
+                <button id="libraryCardsButton" type="button" aria-pressed="true">▦ Cards</button>
+                <button id="libraryCompactButton" type="button" aria-pressed="false">☷ Compact</button>
+              </div>
+            </div>
+            
+            <div class="v13-items" id="libraryItems" aria-live="off"></div>
+          </section>
         </div>
-
-
-        <!-- RESULTS HEADING -->
-        <div
-          class="sds-results-heading"
-          id="sdsResults"
-        >
-
-          <div>
-
-            <p
-              class="eyebrow"
-              id="sdsResultsEyebrow"
-            >
-              SDS Library
-            </p>
-
-            <h2 id="sdsResultsTitle">
-              All Safety Data Sheets
-            </h2>
-
-            <p id="sdsResultsDescription">
-              Browse all available Safety Data Sheets.
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- SDS CARDS -->
-        <div
-          class="sds-grid"
-          id="sdsGrid"
-          aria-live="polite"
-        ></div>
-
-
-        <!-- EMPTY STATE -->
-        <div
-          class="empty-state"
-          id="sdsEmptyState"
-          hidden
-        >
-
-          <h3>
-            No matching SDS found
-          </h3>
-
-          <p>
-            Try another product or manufacturer name.
-            If the SDS you need isn't listed, contact Safety.
-          </p>
-
-        </div>
-
       </div>
-
     </section>
+    <button class="v13-top-button" type="button" id="libraryBackTop" aria-label="Back to library search and filters">↑ Back to Filters</button>
 
   </main>
-
-
-  <!-- FLOATING BACK TO CATEGORIES -->
-  <button
-    class="sds-back-to-categories"
-    id="sdsBackToCategories"
-    type="button"
-    aria-label="Back to SDS categories"
-  >
-
-    <span aria-hidden="true">
-      ↑
-    </span>
-
-    <span class="sds-back-to-categories-text">
-      Back to Categories
-    </span>
-
-  </button>
-
 
   <!-- FOOTER -->
   <footer class="site-footer">
