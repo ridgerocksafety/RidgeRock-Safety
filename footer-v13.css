@@ -1,0 +1,147 @@
+/*
+  Ridge Rock Safety Hub — Shared responsive footer (Version 1.3)
+  Scope styles to .footer-v13 so fallback markup is unaffected.
+*/
+.site-footer.footer-v13 {
+  background: var(--navy-950);
+  color: #d1dfeb;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.footer-v13 .footer-v13-inner {
+  padding-top: 46px;
+  padding-bottom: 0;
+}
+.footer-v13 .footer-v13-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(28px,5vw,72px);
+  align-items: start;
+  padding-bottom: 41px;
+}
+.footer-v13 .footer-v13-brand { min-width: 0; }
+.footer-v13 .footer-v13-logo {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  outline-offset: 5px;
+}
+.footer-v13 .footer-v13-logo img {
+  display: block;
+  width: min(215px,100%);
+  height: auto;
+  max-height: 66px;
+  object-fit: contain;
+  object-position: left center;
+}
+.footer-v13 .footer-v13-identity {
+  margin: 10px 0 0;
+  color: #a9c1d9;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.footer-v13 .footer-v13-slogan {
+  margin: 21px 0 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+.footer-v13 .footer-v13-motto {
+  margin: 6px 0 0;
+  color: #adc2d5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.footer-v13 .footer-v13-nav { min-width: 0; }
+.footer-v13 .footer-v13-heading {
+  margin: 7px 0 15px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: .025em;
+}
+.footer-v13 .footer-v13-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.footer-v13 .footer-v13-nav li { margin: 0; padding: 0; }
+.footer-v13 .footer-v13-nav a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 39px;
+  margin-left: -9px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  color: #c6d7e6;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: color .18s ease,background-color .18s ease,transform .18s ease;
+}
+.footer-v13 .footer-v13-nav a:hover {
+  color: #fff;
+  background: rgba(255,255,255,.08);
+  transform: translateX(3px);
+}
+.footer-v13 .footer-v13-nav a[aria-current="page"] {
+  color: #fff;
+  font-weight: 850;
+}
+.footer-v13 a:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+}
+.footer-v13 .footer-v13-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 30px;
+  padding: 20px 0 25px;
+  border-top: 1px solid rgba(219,232,245,.17);
+}
+.footer-v13 .footer-v13-bottom p {
+  margin: 0;
+  color: #aabed1;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.footer-v13 .footer-v13-bottom .footer-v13-updated { text-align: right; }
+@media (max-width: 900px) {
+  .footer-v13 .footer-v13-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 29px 28px;
+    padding-bottom: 32px;
+  }
+  .footer-v13 .footer-v13-brand { grid-column: 1 / -1; }
+  .footer-v13 .footer-v13-inner { padding-top: 37px; }
+  .footer-v13 .footer-v13-slogan { margin-top: 13px; }
+  .footer-v13 .footer-v13-heading { margin-top: 0; margin-bottom: 9px; }
+}
+@media (max-width: 520px) {
+  .footer-v13 .footer-v13-inner { padding-top: 31px; }
+  .footer-v13 .footer-v13-grid { gap: 25px 16px; padding-bottom: 29px; }
+  .footer-v13 .footer-v13-logo img { width: min(188px,100%); }
+  .footer-v13 .footer-v13-nav a { min-height: 43px; font-size: 12px; padding: 10px 8px; margin-left: -8px; }
+  .footer-v13 .footer-v13-bottom { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 0 22px; }
+  .footer-v13 .footer-v13-bottom .footer-v13-updated { text-align: left; }
+}
+@media (max-width: 360px) {
+  .footer-v13 .footer-v13-grid { grid-template-columns: 1fr; gap: 20px; }
+  .footer-v13 .footer-v13-brand { grid-column: 1; }
+  .footer-v13 .footer-v13-nav ul { gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-v13 .footer-v13-nav a { transition: none; }
+  .footer-v13 .footer-v13-nav a:hover { transform: none; }
+}
