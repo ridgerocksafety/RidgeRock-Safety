@@ -85,6 +85,13 @@
 .v13-page .v13-layout.is-compact .v13-featured-package .eyebrow{font-size:9px;margin:0 0 3px}
 .v13-page .v13-layout.is-compact .v13-featured-package p:last-child{display:none}
 .v13-page .v13-layout.is-compact .v13-featured-package .button{padding:6px 10px;min-height:32px;white-space:nowrap;font-size:11px}
+.v13-page .v13-featured-package[hidden],.v13-page .v13-video-empty[hidden]{display:none!important}
+.v13-page .v13-layout.is-compact .v13-video-card.is-inline-playing{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0}
+.v13-page .v13-layout.is-compact .v13-video-card.is-inline-playing .v13-video-inline{width:100%;aspect-ratio:16/9}
+.v13-page .v13-layout.is-compact .v13-video-card.is-inline-playing .v13-video-info{display:flex;width:100%;padding:12px;gap:7px}
+.v13-page .v13-layout.is-compact .v13-video-card.is-inline-playing .v13-video-info h3{white-space:normal}
+.v13-page .v13-layout.is-compact .v13-video-card.is-inline-playing .v13-video-footer{display:flex}
+.v13-page .v13-layout.is-compact .v13-video-card.is-inline-playing .v13-video-action{grid-column:auto}
 /* Training Videos */
 .v13-page .v13-video-card{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:0;gap:0}
 .v13-page .v13-video-thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(130deg,var(--navy-900),var(--navy-800));color:#fff;overflow:hidden;position:relative}
