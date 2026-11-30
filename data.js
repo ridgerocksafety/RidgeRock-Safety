@@ -100,12 +100,12 @@ const safetyHubData = {
       disabled: true
     },
     {
-      title: "Toolbox Talk Documentation",
-      description: "Document attendance and completion after discussing the weekly Toolbox Talk.",
-      url: "https://forms.cloud.microsoft/r/Q3wMn0mKvE",
-      buttonText: "Open Documentation Form",
-      icon: "D",
-      theme: "green",
+      title: "Training Videos",
+      description: "Watch instructional safety videos, equipment demonstrations, and approved work procedures. Videos coming soon.",
+      url: "training-videos.html",
+      buttonText: "Open Training Library",
+      icon: "▶",
+      theme: "blue",
       active: true
     },
     {
