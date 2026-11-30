@@ -46,13 +46,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const holdResultsIfNeeded=()=>{
     finishPreviousScroll();
     if(window.scrollY>targetScrollY()+40)
-      grid.style.minHeight=grid.getBoundingClientRect().height+"px";
+      results.style.minHeight=results.getBoundingClientRect().height+"px";
   };
   const scrollToLibraryTop=()=>{
     const y=targetScrollY();
     if(!motionOK||Math.abs(window.scrollY-y)<4){
       window.scrollTo({top:y,behavior:"auto"});
-      grid.style.minHeight="";
+      results.style.minHeight="";
       return;
     }
     let done=false;
@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
       done=true;
       window.removeEventListener("scrollend",cleanup);
       window.clearTimeout(fallback);
-      grid.style.minHeight="";
+      results.style.minHeight="";
       pendingScrollCleanup=null;
     };
     pendingScrollCleanup=cleanup;
