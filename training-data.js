@@ -2,7 +2,7 @@
 
 /*
   Ridge Rock Safety Training Library.
-  The library starts empty until reviewed, approved videos are available.
+  Add reviewed, approved videos to the videos array below.
 
   To add a video later, add an object to videos:
   {
@@ -30,5 +30,15 @@ const trainingVideoData = {
     "Tools & Equipment",
     "General Safety"
   ],
-  videos: []
+  videos: [
+    {
+      id: "trench-box-assembly",
+      title: "Trench Box Assembly",
+      description: "Instructional reference for assembling a trench box safely. Always follow the equipment manufacturer's assembly instructions and applicable tabulated data.",
+      category: "Excavation",
+      source: "YouTube",
+      youtubeId: "r0wEiFrr6mI",
+      active: true
+    }
+  ]
 };
