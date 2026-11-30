@@ -1,17 +1,15 @@
 "use strict";
 
 /*
-  Ridge Rock Safety Hub — Shared footer (Version 1.3)
-  Maintain footer navigation and copy here for every page.
-  Relative links work when the site is hosted under a GitHub Pages repo.
+  Ridge Rock Safety Hub — shared footer (Version 1.3).
+  Centralized links and content for all five pages.
+  Relative URLs work from the GitHub Pages repository path.
 */
 document.addEventListener("DOMContentLoaded", () => {
   const footer = document.querySelector("footer.site-footer");
   if (!footer) return;
 
-  const updated = "November 30, 2026"; // Update when publishing the next Safety Hub revision.
   const year = new Date().getFullYear();
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
   const groups = [
     {
       heading: "Safety Libraries",
@@ -41,34 +39,49 @@ document.addEventListener("DOMContentLoaded", () => {
     .replaceAll(">", "&gt;").replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-  const linkMarkup = ([label, href]) => {
-    const page = href.split("#")[0];
-    const active = page === currentPage && !href.includes("#");
-    return '<li><a href="' + escapeHTML(href) + '"' +
-      (active ? ' aria-current="page"' : '') + '>' +
-      escapeHTML(label) + '</a></li>';
-  };
+  const linkMarkup = ([label, href]) =>
+    '<li><a href="' + escapeHTML(href) + '">' + escapeHTML(label) + '</a></li>';
+
   const navMarkup = group =>
     '<nav class="footer-v13-nav" aria-label="' + escapeHTML(group.label) + '">' +
-    '<h2 class="footer-v13-heading">' + escapeHTML(group.heading) + '</h2>' +
-    '<ul>' + group.links.map(linkMarkup).join("") + '</ul></nav>';
+      '<h2 class="footer-v13-heading">' + escapeHTML(group.heading) + '</h2>' +
+      '<ul>' + group.links.map(linkMarkup).join("") + '</ul>' +
+    '</nav>';
 
   footer.classList.add("footer-v13");
   footer.innerHTML =
     '<div class="shell footer-v13-inner">' +
-      '<div class="footer-v13-grid">' +
-        '<div class="footer-v13-brand">' +
-          '<a href="index.html" class="footer-v13-logo" aria-label="Ridge Rock Safety Hub home">' +
-            '<img src="assets/ridge-rock-logo.png" alt="Ridge Rock LLC" loading="lazy">' +
-          '</a>' +
-          '<p class="footer-v13-identity">Safety Hub</p>' +
-          '<p class="footer-v13-slogan">Work Safe. Go Home Safe.</p>' +
-          '<p class="footer-v13-motto">Safety is everyone&#39;s responsibility.</p>' +
-        '</div>' + groups.map(navMarkup).join("") +
+      '<div class="footer-v13-nav-grid">' +
+        groups.map(navMarkup).join("") +
       '</div>' +
       '<div class="footer-v13-bottom">' +
-        '<p>© ' + year + ' Ridge Rock LLC <span aria-hidden="true">·</span> Safety Department</p>' +
-        '<p class="footer-v13-updated">Last updated: ' + updated + '</p>' +
+        '<div class="footer-v13-brand">' +
+          '<a class="footer-v13-logo" href="index.html" aria-label="Ridge Rock Safety Hub home">' +
+            '<img src="assets/ridge-rock-logo.png" alt="Ridge Rock LLC" loading="lazy">' +
+          '</a>' +
+          '<p class="footer-v13-slogan">Work Safe. Go Home Safe.</p>' +
+        '</div>' +
+        '<div class="footer-v13-legal">' +
+          '<p>© ' + year + ' Ridge Rock LLC</p>' +
+          '<p>Safety Department</p>' +
+        '</div>' +
       '</div>' +
     '</div>';
+
+  // The current page gets an accent; homepage section links are also
+  // highlighted when their actual section is selected.
+  const updateCurrentLink = () => {
+    const page = window.location.pathname.split("/").pop() || "index.html";
+    const current = page + (window.location.hash || "");
+    footer.querySelectorAll(".footer-v13-nav a").forEach(link => {
+      if (link.getAttribute("href") === current) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  updateCurrentLink();
+  window.addEventListener("hashchange", updateCurrentLink);
 });
