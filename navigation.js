@@ -22,5 +22,21 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton?.focus();
     }
   });
-  menuButton?.addEventListener("click", () => closeDropdowns());
+  // Homepage and incident pages already provide their own mobile menu.
+  // Version 1.3 library pages use this shared navigation script instead.
+  if (document.body.classList.contains("v13-page") && menuButton && mainNav) {
+    menuButton.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      closeDropdowns();
+    });
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      if (window.matchMedia("(max-width: 800px)").matches) {
+        mainNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    }));
+  } else {
+    menuButton?.addEventListener("click", closeDropdowns);
+  }
 });
