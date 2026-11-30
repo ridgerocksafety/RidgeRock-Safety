@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="toolbox-library.css">
   <link rel="stylesheet" href="library-v13.css">
+  <link rel="stylesheet" href="library-v13-fixes.css">
   <script src="training-data.js" defer></script>
   <script src="training-videos.js" defer></script>
   <script src="navigation.js" defer></script>
@@ -75,44 +76,51 @@
       <a class="button button-light" href="index.html#resources">← Safety Resources</a>
     </div>
   </section>
-  <section class="section library-section">
+  <section class="section library-section v13-library-section" id="videoBrowse">
     <div class="shell">
       <div class="library-summary">
         <div>
           <p class="eyebrow">Training &amp; Demonstrations</p>
           <h2>Learn safe procedures, on demand.</h2>
-          <p>Browse by category or search for specific equipment and safety procedures.</p>
+          <p>Browse by safety topic or search equipment and work procedures.</p>
         </div>
         <div class="library-total"><strong id="videoTotal">0</strong><span>videos available</span></div>
       </div>
+
       <div class="v13-layout" id="videoLayout">
-        <aside class="v13-sidebar" id="videoSidebar" aria-label="Video search and categories">
-          <h2 class="v13-sidebar-heading">Browse Topics</h2>
-          <div class="library-search-area">
-            <label class="sr-only" for="videoSearch">Search training videos</label>
-            <div class="library-search-wrap">
-              <span class="library-search-icon" aria-hidden="true">⌕</span>
-              <input type="search" id="videoSearch" autocomplete="off" placeholder="Search videos...">
-            </div>
+        <aside class="v13-sidebar" id="videoSidebar" aria-label="Video search and category filters">
+          <div class="v13-topic-head">
+            <h2>Browse Topics</h2>
+            <button id="videoClearFilters" class="v13-clear" type="button" disabled>Clear Filters</button>
           </div>
-          <button class="v13-filter-toggle" type="button" id="videoFilterToggle" aria-controls="videoCategories" aria-expanded="false">
-            <span>Categories &amp; Filters</span><span aria-hidden="true">▾</span>
+          <div class="v13-search" role="search">
+            <label for="videoSearch">Search training videos</label>
+            <span class="v13-search-icon" aria-hidden="true">⌕</span>
+            <input id="videoSearch" type="search" placeholder="Search videos..." autocomplete="off">
+            <button id="videoClearSearch" class="v13-search-clear" type="button" aria-label="Clear search" hidden>×</button>
+          </div>
+          <button class="v13-filter-toggle" type="button" id="videoFilterToggle" aria-controls="videoCategoryFrame" aria-expanded="false">
+            <span id="videoFilterLabel">All Video Categories</span>
           </button>
-          <div class="v13-categories category-grid" id="videoCategories" aria-label="Video categories"></div>
+          <div class="v13-category-frame" id="videoCategoryFrame">
+            <div class="v13-category-list" id="videoCategories" aria-label="Video categories"></div>
+            <p class="v13-category-hint">↓ Scroll for more categories</p>
+          </div>
         </aside>
-        <section class="v13-results" aria-label="Training video results">
-          <div class="library-results-heading">
+
+        <section class="v13-results" id="videoResults" aria-label="Training video results">
+          <div class="v13-library-heading">
             <div>
               <p class="eyebrow">Training Videos</p>
               <h2 id="videoResultsTitle">All Training Videos</h2>
-              <p id="videoResultsDescription">Videos will be added here as they are approved.</p>
+              <p id="videoResultsDescription" role="status" aria-live="polite">Videos will be added as they are approved.</p>
             </div>
             <div class="v13-view-switch" role="group" aria-label="Choose video library view">
               <button id="videoCards" type="button" aria-pressed="true">▦ Cards</button>
               <button id="videoCompact" type="button" aria-pressed="false">☷ Compact</button>
             </div>
           </div>
-          <div class="v13-video-grid" id="videoGrid" aria-live="polite"></div>
+          <div class="v13-video-grid" id="videoGrid" aria-live="off"></div>
           <div class="v13-video-empty" id="videoEmpty">
             <div class="v13-video-empty-symbol" aria-hidden="true">▶</div>
             <h3>Training Videos Coming Soon</h3>
@@ -122,6 +130,7 @@
       </div>
     </div>
   </section>
+  <button class="v13-top-button" type="button" id="videoBackTop" aria-label="Back to video search and filters">↑ Back to Filters</button>
 </main>
 <dialog class="v13-video-modal" id="videoDialog" aria-labelledby="videoDialogTitle">
   <div class="v13-modal-head">
