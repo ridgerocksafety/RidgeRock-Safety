@@ -1,132 +1,236 @@
 "use strict";
 
 /*
- * Ridge Rock Safety Hub — Version 1.3 shared library controller.
- * Keeps the existing category/search logic and cards intact while
- * arranging them in the same sidebar/results layout for both libraries.
- */
+  Ridge Rock Safety Hub — Library 1.3 usability controller
+  Shared data-driven Toolbox Talk and SDS filters with a stable sidebar.
+  No legacy autocomplete overlays or dynamic reset-button insertion.
+*/
 document.addEventListener("DOMContentLoaded", () => {
-  const isTalks = Boolean(document.getElementById("libraryTalkGrid"));
-  const isSDS = Boolean(document.getElementById("sdsGrid"));
+  const isTalks = document.title.includes("Toolbox Talk Library");
+  const isSDS = document.title.includes("SDS Library");
   if (!isTalks && !isSDS) return;
 
-  const prefix = isTalks ? "library" : "sds";
-  const base = document.querySelector(isTalks ? ".library-section > .shell" : ".sds-library-section > .shell");
-  if (!base) return;
-  document.body.classList.add("v13-page");
+  const data = isTalks ? window.safetyHubData : window.sdsLibraryData;
+  // Top-level const variables in other classic scripts may not be window props.
+  const actualData = isTalks
+    ? (typeof safetyHubData !== "undefined" ? safetyHubData : data)
+    : (typeof sdsLibraryData !== "undefined" ? sdsLibraryData : data);
+  if (!actualData) return;
 
-  const el = id => document.getElementById(id);
-  const search = el(isTalks ? "librarySearchArea" : "sdsSearchArea");
-  const input = el(isTalks ? "librarySearch" : "sdsSearch");
-  const categories = el(isTalks ? "categorySection" : "sdsCategorySection");
-  const categoryGrid = el(isTalks ? "categoryGrid" : "sdsCategoryGrid");
-  const heading = el(isTalks ? "libraryResults" : "sdsResults");
-  const grid = el(isTalks ? "libraryTalkGrid" : "sdsGrid");
-  const empty = el(isTalks ? "libraryEmptyState" : "sdsEmptyState");
-  if (![search, input, categories, categoryGrid, heading, grid, empty].every(Boolean)) return;
+  const $ = id => document.getElementById(id);
+  const layout = $("libraryLayout");
+  const sidebar = $("librarySidebar");
+  const search = $("librarySearch");
+  const clearSearch = $("libraryClearSearch");
+  const clearFilters = $("libraryClearFilters");
+  const categoryList = $("libraryCategoryList");
+  const filterToggle = $("libraryFilterToggle");
+  const filterLabel = $("libraryFilterLabel");
+  const items = $("libraryItems");
+  const heading = $("libraryResults");
+  const title = $("libraryResultsTitle");
+  const count = $("libraryResultsCount");
+  const backTop = $("libraryBackTop");
+  const cardsButton = $("libraryCardsButton");
+  const compactButton = $("libraryCompactButton");
+  const total = $("libraryTotal");
+  const librarySection = $("libraryBrowse");
+  if (![layout,sidebar,search,clearSearch,clearFilters,categoryList,filterToggle,
+         filterLabel,items,heading,title,count,backTop,cardsButton,compactButton,
+         total,librarySection].every(Boolean)) return;
 
-  const layout = document.createElement("div");
-  layout.className = "v13-layout";
-  const sidebar = document.createElement("aside");
-  sidebar.className = "v13-sidebar";
-  sidebar.setAttribute("aria-label", "Search and filter library");
-  const sidebarHeading = document.createElement("h2");
-  sidebarHeading.className = "v13-sidebar-heading";
-  sidebarHeading.textContent = "Browse Topics";
-  sidebar.append(sidebarHeading, search);
-
-  const filterButton = document.createElement("button");
-  filterButton.type = "button";
-  filterButton.className = "v13-filter-toggle";
-  filterButton.setAttribute("aria-expanded", "false");
-  filterButton.setAttribute("aria-controls", categories.id);
-  filterButton.innerHTML = '<span>Categories &amp; Filters</span><span aria-hidden="true">▾</span>';
-  filterButton.addEventListener("click", () => {
-    const open = sidebar.classList.toggle("categories-open");
-    filterButton.setAttribute("aria-expanded", String(open));
-  });
-  sidebar.append(filterButton, categories);
-
-  const results = document.createElement("section");
-  results.className = "v13-results";
-  results.setAttribute("aria-label", isTalks ? "Toolbox Talk results" : "Safety Data Sheet results");
-  results.append(heading);
-
-  const switcher = document.createElement("div");
-  switcher.className = "v13-view-switch";
-  switcher.setAttribute("role", "group");
-  switcher.setAttribute("aria-label", "Choose library view");
-  const cards = document.createElement("button");
-  const compact = document.createElement("button");
-  cards.type = compact.type = "button";
-  cards.textContent = "▦ Cards";
-  compact.textContent = "☷ Compact";
-  cards.setAttribute("aria-label", "Show document cards");
-  compact.setAttribute("aria-label", "Show compact document rows");
-  switcher.append(cards, compact);
-  heading.append(switcher);
-
-  const storageKey = "ridgeRock-v13-view-" + prefix;
+  const safe = value => String(value ?? "")
+    .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+  const code = n => String(n).padStart(3,"0");
+  const pdf = file => (isTalks ? "toolbox-talks/" : "SDS/") + encodeURIComponent(file);
+  const dataItems = (isTalks ? actualData.toolboxTalks : actualData.sheets)
+    .filter(x => x && x.active !== false)
+    .sort((a,b) => isTalks ? b.number-a.number : a.number-b.number);
+  const currentNumber = isTalks ? Math.max(0,...dataItems.map(x=>x.number)) : null;
+  const presetCategories = isTalks
+    ? ["Vehicle Safety","Heavy Equipment","PPE","Distraction Awareness","Excavation",
+       "Fall Prevention","Heat & Weather","Tools & Equipment","Environmental Safety",
+       "Hazard Communication","Fire Prevention","Traffic Control","Lifting & Rigging",
+       "Material Handling","Injury Prevention","Electrical Safety","Housekeeping",
+       "Emergency Response","Health & Wellness","General Safety","Work Zone Safety",
+       "Concrete & Asphalt","Utility Safety","Confined Space"]
+    : actualData.categories || [];
+  const categories = [...new Set([...presetCategories,...dataItems.map(x=>x.category)])]
+    .filter(c=>dataItems.some(x=>x.category===c));
+  let selectedCategory = "all";
+  let query = "";
+  const storageKey = "ridgeRock-v13-view-" + (isTalks?"library":"sds");
   let view = "cards";
   try {
     const saved = localStorage.getItem(storageKey);
-    if (saved === "cards" || saved === "compact") view = saved;
-  } catch (_) { /* Private browsing can disable storage. */ }
-  const updateView = value => {
-    view = value;
-    layout.classList.toggle("is-compact", view === "compact");
-    cards.setAttribute("aria-pressed", String(view === "cards"));
-    compact.setAttribute("aria-pressed", String(view === "compact"));
-    try { localStorage.setItem(storageKey, value); } catch (_) {}
+    if (saved==="cards" || saved==="compact") view=saved;
+  } catch(_) {}
+  total.textContent = String(dataItems.length);
+  const lastUpdated = $("lastUpdated");
+  if (lastUpdated && actualData.lastUpdated) lastUpdated.textContent = "Last updated: " + actualData.lastUpdated;
+  const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollToElement = element => {
+    if (!element) return;
+    element.scrollIntoView({behavior:motionOK ? "smooth" : "instant",block:"start"});
   };
-  cards.addEventListener("click", () => updateView("cards"));
-  compact.addEventListener("click", () => updateView("compact"));
-  updateView(view);
-
-  let packageCard = null;
-  if (isSDS) {
-    packageCard = document.querySelector(".complete-package-card");
-    if (packageCard) {
-      packageCard.classList.add("v13-featured-package");
-      results.append(packageCard);
-    }
-    // The complete package now belongs within the filtered results,
-    // instead of its own standalone section.
-    const oldPackageSection = document.querySelector(".sds-package-section");
-    if (oldPackageSection) oldPackageSection.remove();
-  }
-  results.append(grid, empty);
-  layout.append(sidebar, results);
-  base.append(layout);
-
-  // Match normal category filtering: featured SDS package appears
-  // only when browsing all sheets, with no active search term.
-  const refreshPackage = () => {
-    if (!packageCard) return;
-    const selected = categoryGrid.querySelector('[aria-pressed="true"]');
-    const all = !selected || selected.dataset.category === "all";
-    packageCard.hidden = !all || Boolean(input.value.trim());
-  };
-  refreshPackage();
-
-  categoryGrid.addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-    if (!button) return;
+  const closeFilters = () => {
     sidebar.classList.remove("categories-open");
-    filterButton.setAttribute("aria-expanded", "false");
-    refreshPackage();
+    filterToggle.setAttribute("aria-expanded","false");
+  };
+  const filtered = () => {
+    const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return dataItems.filter(x=>{
+      if (selectedCategory!=="all" && x.category!==selectedCategory) return false;
+      const haystack = isTalks
+        ? [code(x.number),x.number,x.title,x.category,x.description,x.keywords].join(" ").toLowerCase()
+        : [code(x.number),x.number,x.title,x.manufacturer,x.category,x.keywords].join(" ").toLowerCase();
+      return terms.every(t=>haystack.includes(t));
+    });
+  };
+  const anchor=(label,url,primary=false)=>
+    '<a class="button '+(primary?'button-primary':'button-outline')+
+    '" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+
+    safe(label)+' <span aria-hidden="true">↗</span></a>';
+
+  const talkCard=x=>{
+    const current=x.number===currentNumber;
+    return '<article class="talk-card'+(current?' is-current':'')+'">'+
+      '<div class="talk-card-top"><span class="talk-number">'+code(x.number)+'</span>'+
+      '<span class="talk-category">'+safe(x.category)+'</span></div>'+
+      '<div><div class="title-row"><h3>'+safe(x.title)+'</h3>'+
+      (current?'<span class="current-label">Current Talk</span>':'')+
+      '</div><p>'+safe(x.description||"")+'</p></div>'+
+      anchor("Open Talk",pdf(x.fileName))+'</article>';
+  };
+  const sdsCard=x=>'<article class="sds-card">'+
+      '<div class="sds-card-top"><span class="sds-number">SDS '+code(x.number)+'</span>'+
+      '<span class="sds-category">'+safe(x.category)+'</span></div>'+
+      '<div><h3>'+safe(x.title)+'</h3><p class="sds-manufacturer">'+safe(x.manufacturer)+'</p></div>'+
+      anchor("Open SDS",pdf(x.fileName))+'</article>';
+
+  const compactRow=x=>{
+    const current=isTalks && x.number===currentNumber;
+    const label=isTalks ? "Open Talk":"Open SDS";
+    const meta=!isTalks ? '<span class="v13-compact-manufacturer">'+safe(x.manufacturer)+'</span>' : "";
+    return '<article class="v13-compact-row'+(current?' is-current':'')+'">'+
+      '<span class="v13-compact-number">'+(isTalks?code(x.number):'SDS '+code(x.number))+'</span>'+
+      '<div class="v13-compact-label"><span class="v13-compact-title" title="'+safe(x.title)+'">'+safe(x.title)+'</span>'+
+      (current?'<span class="v13-current-tag">Current Talk</span>':'')+meta+'</div>'+
+      '<span class="v13-compact-category">'+safe(x.category)+'</span>'+
+      anchor(label,pdf(x.fileName))+'</article>';
+  };
+  const packageCard = () => {
+    if (isTalks || selectedCategory!=="all" || query.trim() || !actualData.completePackage) return "";
+    const p=actualData.completePackage;
+    if (view==="compact"){
+      return '<article class="v13-compact-row is-featured">'+
+        '<span class="v13-compact-number">SDS</span>'+
+        '<div class="v13-compact-label"><span class="v13-compact-title">'+safe(p.title)+'</span></div>'+
+        anchor("Open Package",pdf(p.fileName),true)+'</article>';
+    }
+    return '<article class="v13-featured-card">'+
+      '<div><p class="eyebrow">Complete Collection</p><h3>'+safe(p.title)+'</h3>'+
+      '<p>'+safe(p.description)+'</p></div>'+
+      anchor("Open Complete Package",pdf(p.fileName),true)+'</article>';
+  };
+  function renderCategories(){
+    categoryList.innerHTML=['all',...categories].map(c=>{
+      const isAll=c==='all';
+      const label=isAll?(isTalks?'All Talks':'All SDS'):c;
+      const amount=isAll?dataItems.length:dataItems.filter(x=>x.category===c).length;
+      return '<button type="button" class="v13-category-option" aria-pressed="'+
+        String(c===selectedCategory)+'" data-category="'+safe(c)+'"><span>'+
+        safe(label)+'</span><span class="v13-category-count">'+amount+'</span></button>';
+    }).join("");
+    const active=selectedCategory!=="all"||Boolean(query.trim());
+    clearFilters.disabled=!active;
+    filterLabel.textContent=selectedCategory==="all"
+      ? (isTalks?"All Talk Categories":"All SDS Categories")
+      : selectedCategory;
+    clearSearch.hidden=!Boolean(search.value);
+  }
+  function render(){
+    renderCategories();
+    layout.classList.toggle("is-compact",view==="compact");
+    cardsButton.setAttribute("aria-pressed",String(view==="cards"));
+    compactButton.setAttribute("aria-pressed",String(view==="compact"));
+    const entries=filtered();
+    title.textContent=selectedCategory==="all"
+      ? (isTalks?"All Toolbox Talks":"All Safety Data Sheets")
+      : selectedCategory;
+    count.textContent=entries.length+" "+(isTalks?(entries.length===1?"talk":"talks"):"SDS")+" found"+
+      (query.trim()?" for \""+query.trim()+"\"":"")+".";
+    const packageHTML=packageCard();
+    if(view==="compact"){
+      items.innerHTML=(packageHTML || entries.length)
+        ? '<div class="v13-compact-list">'+packageHTML+entries.map(compactRow).join("")+'</div>'
+        : noResults();
+    } else {
+      items.innerHTML=(packageHTML || entries.length)
+        ? '<div class="'+(isTalks?"talk-grid":"sds-grid")+'">'+packageHTML+
+          entries.map(isTalks?talkCard:sdsCard).join("")+'</div>'
+        : noResults();
+    }
+  }
+  function noResults(){
+    return '<div class="v13-no-results"><h3>No matches found</h3>'+
+      '<p>Try another search or select All Categories.</p></div>';
+  }
+  function setCategory(category){
+    selectedCategory=category;
+    closeFilters();
+    render();
+    // A new category can have fewer results; scroll to the new content
+    // instead of leaving the employee stranded at the old list's bottom.
+    requestAnimationFrame(()=>scrollToElement(heading));
+  }
+  function resetAll(scroll=false){
+    selectedCategory="all";query="";search.value="";
+    closeFilters();render();
+    if(scroll)requestAnimationFrame(()=>scrollToElement(heading));
+  }
+
+  categoryList.addEventListener("click",event=>{
+    const button=event.target.closest("button[data-category]");
+    if(button) setCategory(button.dataset.category);
   });
-  input.addEventListener("input", refreshPackage);
-  const clear = el(isTalks ? "libraryClearSearch" : "sdsClearSearch");
-  if (clear) clear.addEventListener("click", () => queueMicrotask(refreshPackage));
-  const reset = el(isTalks ? "categoryReset" : "sdsCategoryReset");
-  if (reset) reset.addEventListener("click", () => queueMicrotask(refreshPackage));
+  search.addEventListener("input",()=>{
+    query=search.value;render();
+  });
+  search.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && query){search.value="";query="";render();}
+    if(event.key==="Enter"){event.preventDefault();search.blur();scrollToElement(heading);}
+  });
+  clearSearch.addEventListener("click",()=>{
+    query="";search.value="";render();search.focus();
+  });
+  clearFilters.addEventListener("click",()=>resetAll(true));
+  filterToggle.addEventListener("click",()=>{
+    const open=sidebar.classList.toggle("categories-open");
+    filterToggle.setAttribute("aria-expanded",String(open));
+  });
+  cardsButton.addEventListener("click",()=>setView("cards"));
+  compactButton.addEventListener("click",()=>setView("compact"));
+  function setView(next){
+    view=next;render();
+    try{localStorage.setItem(storageKey,view);}catch(_){}
+  }
 
-  // Original libraries replace category buttons when a filter changes.
-  // Read the current selected state after each re-render.
-  const observer = new MutationObserver(refreshPackage);
-  observer.observe(categoryGrid, {childList:true});
-
-  // Allow a reload to preserve the chosen view without losing
-  // the existing library search, autocomplete, or click behavior.
+  let isScrolling=false;
+  const refreshBackToTop=()=>{
+    const anchorTop=librarySection.getBoundingClientRect().top;
+    backTop.classList.toggle("is-visible",anchorTop<-370);
+  };
+  window.addEventListener("scroll",()=>{
+    if(isScrolling)return;
+    isScrolling=true;
+    requestAnimationFrame(()=>{refreshBackToTop();isScrolling=false;});
+  },{passive:true});
+  window.addEventListener("resize",refreshBackToTop);
+  backTop.addEventListener("click",()=>{
+    closeFilters();scrollToElement(librarySection);
+  });
+  render();
+  refreshBackToTop();
 });
