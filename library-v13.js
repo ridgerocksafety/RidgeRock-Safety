@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollToElement = element => {
     if (!element) return;
-    element.scrollIntoView({behavior:motionOK ? "smooth" : "instant",block:"start"});
+    element.scrollIntoView({behavior:motionOK ? "smooth" : "auto",block:"start"});
   };
   const closeFilters = () => {
     sidebar.classList.remove("categories-open");
@@ -177,18 +177,38 @@ document.addEventListener("DOMContentLoaded", () => {
     return '<div class="v13-no-results"><h3>No matches found</h3>'+
       '<p>Try another search or select All Categories.</p></div>';
   }
+  const categoryFrame = $("libraryCategories");
+  function afterFilterChange(wasOpen) {
+    // Retain the previous list height during the scroll animation,
+    // preventing the page from suddenly snapping upward when a long
+    // category is replaced with a much shorter one.
+    const navigate = () => requestAnimationFrame(()=>scrollToElement(heading));
+    if (wasOpen && motionOK && window.matchMedia("(max-width: 820px)").matches) {
+      const completed = e => {
+        if (e.target !== categoryFrame || e.propertyName !== "max-height") return;
+        categoryFrame.removeEventListener("transitionend", completed);
+        navigate();
+      };
+      categoryFrame.addEventListener("transitionend", completed);
+    } else {
+      navigate();
+    }
+    window.setTimeout(()=>{items.style.minHeight = "";}, motionOK ? 560 : 0);
+  }
   function setCategory(category){
+    const wasOpen=sidebar.classList.contains("categories-open");
+    items.style.minHeight = items.getBoundingClientRect().height+"px";
     selectedCategory=category;
     closeFilters();
     render();
-    // A new category can have fewer results; scroll to the new content
-    // instead of leaving the employee stranded at the old list's bottom.
-    requestAnimationFrame(()=>scrollToElement(heading));
+    afterFilterChange(wasOpen);
   }
   function resetAll(scroll=false){
+    const wasOpen=sidebar.classList.contains("categories-open");
+    if(scroll)items.style.minHeight = items.getBoundingClientRect().height+"px";
     selectedCategory="all";query="";search.value="";
     closeFilters();render();
-    if(scroll)requestAnimationFrame(()=>scrollToElement(heading));
+    if(scroll)afterFilterChange(wasOpen);
   }
 
   categoryList.addEventListener("click",event=>{
