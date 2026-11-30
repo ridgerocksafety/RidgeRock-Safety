@@ -31,7 +31,45 @@ document.addEventListener("DOMContentLoaded", () => {
   let view="cards";
   try{const saved=localStorage.getItem("ridgeRock-v13-view-videos");if(["cards","compact"].includes(saved))view=saved;}catch(_){}
   const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const scrollTo=element=>element?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
+  // Keep the same scroll destinations as Toolbox Talk and SDS libraries.
+  const isMobileLayout=()=>window.matchMedia("(max-width: 820px)").matches;
+  const scrollTarget=()=>isMobileLayout()?sidebar:results;
+  const targetScrollY=()=>{
+    const header=document.querySelector(".site-header");
+    const headerHeight=header?header.getBoundingClientRect().height:0;
+    return Math.max(0,Math.round(
+      window.scrollY+scrollTarget().getBoundingClientRect().top-headerHeight-12
+    ));
+  };
+  let pendingScrollCleanup=null;
+  const finishPreviousScroll=()=>{if(pendingScrollCleanup)pendingScrollCleanup();};
+  const holdResultsIfNeeded=()=>{
+    finishPreviousScroll();
+    if(window.scrollY>targetScrollY()+40)
+      grid.style.minHeight=grid.getBoundingClientRect().height+"px";
+  };
+  const scrollToLibraryTop=()=>{
+    const y=targetScrollY();
+    if(!motionOK||Math.abs(window.scrollY-y)<4){
+      window.scrollTo({top:y,behavior:"auto"});
+      grid.style.minHeight="";
+      return;
+    }
+    let done=false;
+    let fallback;
+    const cleanup=()=>{
+      if(done)return;
+      done=true;
+      window.removeEventListener("scrollend",cleanup);
+      window.clearTimeout(fallback);
+      grid.style.minHeight="";
+      pendingScrollCleanup=null;
+    };
+    pendingScrollCleanup=cleanup;
+    window.addEventListener("scrollend",cleanup,{once:true});
+    fallback=window.setTimeout(cleanup,1200);
+    window.scrollTo({top:y,behavior:"smooth"});
+  };
   const thumb=id=>"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
   const embed=id=>"https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1&autoplay=1";
   const player=v=>'<iframe src="'+embed(v.youtubeId)+'" title="'+safe(v.title)+
@@ -41,15 +79,27 @@ document.addEventListener("DOMContentLoaded", () => {
     return videos.filter(v=>(category==="all"||v.category===category)&&
       terms.every(term=>[v.title,v.description,v.source,v.category,v.id].join(" ").toLowerCase().includes(term)));
   };
+  const categoryFrame=$("videoCategoryFrame");
+  const hint=categoryFrame?.querySelector(".v13-category-hint");
+  const updateScrollHint=()=>{
+    if(!hint)return;
+    const hasMore=categories.scrollHeight>categories.clientHeight+3 &&
+      categories.scrollTop+categories.clientHeight<categories.scrollHeight-4;
+    hint.classList.toggle("is-hidden",!hasMore);
+  };
   function updateCategories(){
-    const categoryScroll = categories.scrollTop;
-    categories.innerHTML=["all",...topics].map(c=>{
-      const count=c==="all"?videos.length:videos.filter(v=>v.category===c).length;
-      return '<button class="v13-category-option" type="button" data-category="'+safe(c)+
-        '" aria-pressed="'+String(c===category)+'"><span>'+
-        safe(c==="all"?"All Videos":c)+'</span><span class="v13-category-count">'+count+'</span></button>';
-    }).join("");
-    categories.scrollTop = categoryScroll;
+    if(!categories.children.length){
+      categories.innerHTML=["all",...topics].map(c=>{
+        const count=c==="all"?videos.length:videos.filter(v=>v.category===c).length;
+        return '<button class="v13-category-option" type="button" data-category="'+safe(c)+
+          '"><span>'+safe(c==="all"?"All Videos":c)+
+          '</span><span class="v13-category-count">'+count+'</span></button>';
+      }).join("");
+    }
+    categories.querySelectorAll("button[data-category]").forEach(button=>{
+      button.setAttribute("aria-pressed",String(button.dataset.category===category));
+    });
+    updateScrollHint();
     clearFilters.disabled=category==="all"&&!query.trim();
     clearSearch.hidden=!search.value;
     filterLabel.textContent=category==="all"?"All Video Categories":category;
@@ -91,30 +141,20 @@ document.addEventListener("DOMContentLoaded", () => {
     sidebar.classList.remove("categories-open");
     filterToggle.setAttribute("aria-expanded","false");
   };
-  const categoryFrame = $("videoCategoryFrame");
-  function afterFilterChange(wasOpen){
-    const navigate=()=>requestAnimationFrame(()=>scrollTo(results));
-    if(wasOpen && motionOK && window.matchMedia("(max-width: 820px)").matches){
-      const completed=e=>{
-        if(e.target!==categoryFrame||e.propertyName!=="max-height")return;
-        categoryFrame.removeEventListener("transitionend",completed);
-        navigate();
-      };
-      categoryFrame.addEventListener("transitionend",completed);
-    }else navigate();
-    window.setTimeout(()=>{grid.style.minHeight="";},motionOK?560:0);
-  }
-  function setCategory(c){
-    const wasOpen=sidebar.classList.contains("categories-open");
-    grid.style.minHeight=grid.getBoundingClientRect().height+"px";
-    category=c;inlineId=null;closeFilters();render();
-    afterFilterChange(wasOpen);
+  function setCategory(next){
+    holdResultsIfNeeded();
+    category=next;
+    inlineId=null;
+    closeFilters();
+    render();
+    requestAnimationFrame(scrollToLibraryTop);
   }
   function resetFilters(){
-    const wasOpen=sidebar.classList.contains("categories-open");
-    grid.style.minHeight=grid.getBoundingClientRect().height+"px";
-    query="";category="all";search.value="";inlineId=null;closeFilters();render();
-    afterFilterChange(wasOpen);
+    holdResultsIfNeeded();
+    query="";category="all";search.value="";inlineId=null;
+    closeFilters();
+    render();
+    requestAnimationFrame(scrollToLibraryTop);
   }
   categories.addEventListener("click",event=>{
     const btn=event.target.closest("button[data-category]");
@@ -123,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
   search.addEventListener("input",()=>{query=search.value;inlineId=null;render();});
   search.addEventListener("keydown",event=>{
     if(event.key==="Escape"&&query){query="";search.value="";inlineId=null;render();}
-    if(event.key==="Enter"){event.preventDefault();search.blur();scrollTo(results);}
+    if(event.key==="Enter"){event.preventDefault();search.blur();scrollToLibraryTop();}
   });
   clearSearch.addEventListener("click",()=>{query="";search.value="";inlineId=null;render();search.focus();});
   clearFilters.addEventListener("click",resetFilters);
@@ -159,6 +199,12 @@ document.addEventListener("DOMContentLoaded", () => {
     view=next;inlineId=null;render();
     try{localStorage.setItem("ridgeRock-v13-view-videos",view);}catch(_){}
   }
+  categories.addEventListener("scroll",updateScrollHint,{passive:true});
+  categoryFrame.addEventListener("transitionend",event=>{
+    if(event.target===categoryFrame)updateScrollHint();
+  });
+  filterToggle.addEventListener("click",()=>requestAnimationFrame(updateScrollHint));
+  window.addEventListener("resize",updateScrollHint,{passive:true});
   $("videoCards").addEventListener("click",()=>setView("cards"));
   $("videoCompact").addEventListener("click",()=>setView("compact"));
 
@@ -170,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(()=>{refreshTop();scrolling=false;});
   },{passive:true});
   window.addEventListener("resize",refreshTop);
-  backTop.addEventListener("click",()=>{closeFilters();scrollTo(browse);});
+  backTop.addEventListener("click",()=>{closeFilters();scrollToLibraryTop();});
   const updated=$("lastUpdated");
   if(updated)updated.textContent="Last updated: "+data.lastUpdated;
   render();refreshTop();
