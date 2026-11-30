@@ -42,12 +42,14 @@ document.addEventListener("DOMContentLoaded", () => {
       terms.every(term=>[v.title,v.description,v.source,v.category,v.id].join(" ").toLowerCase().includes(term)));
   };
   function updateCategories(){
+    const categoryScroll = categories.scrollTop;
     categories.innerHTML=["all",...topics].map(c=>{
       const count=c==="all"?videos.length:videos.filter(v=>v.category===c).length;
       return '<button class="v13-category-option" type="button" data-category="'+safe(c)+
         '" aria-pressed="'+String(c===category)+'"><span>'+
         safe(c==="all"?"All Videos":c)+'</span><span class="v13-category-count">'+count+'</span></button>';
     }).join("");
+    categories.scrollTop = categoryScroll;
     clearFilters.disabled=category==="all"&&!query.trim();
     clearSearch.hidden=!search.value;
     filterLabel.textContent=category==="all"?"All Video Categories":category;
