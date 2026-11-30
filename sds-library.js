@@ -372,7 +372,6 @@ document.addEventListener(
     } = {}) {
 
       const allSelected =
-        !searchMode &&
         selectedCategory === "all";
 
 
@@ -428,9 +427,7 @@ document.addEventListener(
 
 
               const selected =
-                !searchMode &&
-                selectedCategory ===
-                  category;
+                selectedCategory === category;
 
 
               return `
@@ -522,22 +519,10 @@ document.addEventListener(
                     exits search mode.
                   */
 
-                  searchInput.value = "";
-
-                  searchMode = false;
-
-                  updateSearchUI();
-
-
-                  selectedCategory =
-                    button.dataset.category;
-
-
+                  // Retain active search when selecting a category.
+                  selectedCategory = button.dataset.category;
                   renderCategories();
-
                   renderResults();
-
-                  scrollToResults();
 
                 }
               );
@@ -660,57 +645,15 @@ document.addEventListener(
 
 
     function getFilteredSheets() {
-
-      const query =
-        searchInput
-          .value
-          .trim()
-          .toLowerCase();
-
-
-      /*
-        Search mode always searches
-        the ENTIRE SDS library.
-
-        It does not combine the search
-        with the previous category.
-      */
-
-      if (
-        searchMode &&
-        query
-      ) {
-
-        return activeSheets
-          .filter(
-            sheet =>
-              sheetMatchesQuery(
-                sheet,
-                query
-              )
-          );
-
-      }
-
-
-      return activeSheets
-        .filter(
-          sheet =>
-
-            selectedCategory ===
-              "all"
-
-            ||
-
-            sheet.category ===
-              selectedCategory
-
-        );
-
+      const query = searchInput.value.trim().toLowerCase();
+      return activeSheets.filter(sheet =>
+        (selectedCategory === "all" || sheet.category === selectedCategory) &&
+        (!query || sheetMatchesQuery(sheet, query))
+      );
     }
 
 
-    /* =====================================================
+        /* =====================================================
        AUTOCOMPLETE RANKING
        ===================================================== */
 
@@ -1462,8 +1405,6 @@ document.addEventListener(
 
 
       searchMode = false;
-
-      selectedCategory = "all";
 
 
       updateSearchUI();
