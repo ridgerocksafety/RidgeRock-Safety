@@ -15,6 +15,8 @@
 .v13-page .v13-search label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .v13-page .v13-search input{display:block;width:100%;min-width:0;min-height:46px;padding:10px 39px 10px 35px;border:1px solid #bdcbd8;border-radius:10px;outline:0;background:white;box-shadow:none;color:var(--ink);font:inherit;font-size:13px;line-height:1.4;transition:border-color .18s,box-shadow .18s}
 .v13-page .v13-search input:focus{border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(36,95,150,.11)}
+.v13-page .v13-search input::-webkit-search-cancel-button,.v13-page .v13-search input::-webkit-search-decoration{display:none;-webkit-appearance:none}
+.v13-page .v13-search input::-ms-clear,.v13-page .v13-search input::-ms-reveal{display:none}
 .v13-page .v13-search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:20px;color:#647d93;pointer-events:none}
 .v13-page .v13-search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .v13-page .v13-search-clear:hover{background:var(--blue-100);color:var(--navy-900)}
