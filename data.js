@@ -12,7 +12,7 @@
 */
 
 const safetyHubData = {
-  lastUpdated: "November 23, 2026",
+  lastUpdated: "November 30, 2026",
 
   quickLinks: [
     {
@@ -367,6 +367,15 @@ const safetyHubData = {
       description: "Reinforcing Ridge Rock's mandatory jobsite PPE, including hard hats, safety glasses, composite-toe safety footwear, and high-visibility vests, with emphasis on consistent use and foreman accountability.",
       fileName: "Toolbox Talk 026 - PPE Maintaining the Standard.pdf",
       keywords: "PPE personal protective equipment hard hat safety glasses composite toe boots safety footwear high visibility vest no excuses consistent PPE compliance foreman accountability jobsite safety",
+      active: true
+    },
+    {
+      number: 27,
+      title: "Trench Ladder Safety & Access",
+      category: "Excavation",
+      description: "OSHA trench entry and exit requirements, correct ladder height and placement, ladder inspections, and foreman coordination with superintendents to ensure safe access.",
+      fileName: "Toolbox Talk 027 - TRENCH LADDER SAFETY & ACCESS.pdf",
+      keywords: "trench ladder safety access egress excavation 4 foot depth 25 foot lateral travel 3 foot ladder extension OSHA 1926.651(c)(2) 1926.1053 ladder inspection placement competent person foreman superintendent",
       active: true
     }
   ],
