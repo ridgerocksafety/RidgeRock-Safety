@@ -101,7 +101,7 @@ const safetyHubData = {
     },
     {
       title: "Training Videos",
-      description: "Watch instructional safety videos, equipment demonstrations, and approved work procedures. Videos coming soon.",
+      description: "Watch instructional safety videos, equipment demonstrations, and safe work procedures.",
       url: "training-videos.html",
       buttonText: "Open Training Library",
       icon: "▶",
