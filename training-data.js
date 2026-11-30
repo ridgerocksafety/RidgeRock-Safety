@@ -57,6 +57,24 @@ const trainingVideoData = {
       source: "YouTube",
       youtubeId: "hu-imqTgJms",
       active: true
+    },
+    {
+      id: "safe-following-distance-commercial-trucks",
+      title: "Safe Following Distance for Trucks",
+      description: "Maintaining safe following distances and allowing adequate stopping space when operating dump trucks and other commercial trucks.",
+      category: "Vehicle Safety",
+      source: "YouTube",
+      youtubeId: "gEL3GYFAnx4",
+      active: true
+    },
+    {
+      id: "dump-truck-load-securement",
+      title: "Dump Truck Load Securement",
+      description: "Preparing dump truck loads for safe transport, including covering loads with the tarp and clearing loose material from the truck before traveling.",
+      category: "Vehicle Safety",
+      source: "YouTube",
+      youtubeId: "9_gPVC0Ba2w",
+      active: true
     }
   ]
 };
