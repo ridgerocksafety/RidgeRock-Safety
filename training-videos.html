@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Y0TRF3HHL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3Y0TRF3HHL');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ridge Rock safety training videos and instructional demonstrations. Training video library coming soon.">
+  <title>Safety Training Library | Ridge Rock Safety Hub</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="assets/safety-hub-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="toolbox-library.css">
+  <link rel="stylesheet" href="library-v13.css">
+  <script src="training-data.js" defer></script>
+  <script src="training-videos.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="v13-page v13-video-page">
+  <!-- HEADER -->
+  <header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="index.html" aria-label="Ridge Rock Safety Hub home">
+      <img src="assets/ridge-rock-logo.png" alt="Ridge Rock LLC logo">
+    </a>
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">
+      <span>Menu</span><span class="nav-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+      <a class="nav-direct-link" href="index.html">Home</a>
+      <a class="nav-direct-link" href="index.html#reporting">Reporting</a>
+      <details class="nav-dropdown">
+        <summary class="nav-dropdown-toggle">Toolbox Talks <span class="nav-chevron" aria-hidden="true"></span></summary>
+        <div class="nav-dropdown-menu">
+          <a href="index.html#toolbox"><strong>Current Talk</strong><small>View this week's safety topic</small></a>
+          <a href="toolbox-talks.html"><strong>Talk Library</strong><small>Browse previous talks</small></a>
+        </div>
+      </details>
+      <details class="nav-dropdown">
+        <summary class="nav-dropdown-toggle">Resources <span class="nav-chevron" aria-hidden="true"></span></summary>
+        <div class="nav-dropdown-menu">
+          <a href="sds.html"><strong>SDS Library</strong><small>Safety Data Sheets</small></a>
+          <a href="training-videos.html" aria-current="page"><strong>Training Videos</strong><small>Instructional safety video library</small></a>
+          <a href="index.html#resources"><strong>Safety Resources</strong><small>Policies, plans and documents</small></a>
+          <a href="index.html#announcements"><strong>Announcements</strong><small>Safety updates and reminders</small></a>
+        </div>
+      </details>
+      <details class="nav-dropdown">
+        <summary class="nav-dropdown-toggle">More <span class="nav-chevron" aria-hidden="true"></span></summary>
+        <div class="nav-dropdown-menu nav-dropdown-menu-right">
+          <a href="index.html#feedback"><strong>Safety Feedback</strong><small>Ideas and suggestions</small></a>
+          <a href="index.html#contacts"><strong>Safety Contacts</strong><small>Contact the safety team</small></a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="top">
+  <section class="library-hero">
+    <div class="shell library-hero-inner">
+      <div>
+        <p class="eyebrow">Instructional Safety Training</p>
+        <h1>Safety Training Library</h1>
+        <p class="library-hero-lead">Equipment demonstrations, safe work procedures, and instructional videos for Ridge Rock crews.</p>
+      </div>
+      <a class="button button-light" href="index.html#resources">← Safety Resources</a>
+    </div>
+  </section>
+  <section class="section library-section">
+    <div class="shell">
+      <div class="library-summary">
+        <div>
+          <p class="eyebrow">Training &amp; Demonstrations</p>
+          <h2>Learn safe procedures, on demand.</h2>
+          <p>Browse by category or search for specific equipment and safety procedures.</p>
+        </div>
+        <div class="library-total"><strong id="videoTotal">0</strong><span>videos available</span></div>
+      </div>
+      <div class="v13-layout" id="videoLayout">
+        <aside class="v13-sidebar" id="videoSidebar" aria-label="Video search and categories">
+          <h2 class="v13-sidebar-heading">Browse Topics</h2>
+          <div class="library-search-area">
+            <label class="sr-only" for="videoSearch">Search training videos</label>
+            <div class="library-search-wrap">
+              <span class="library-search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="videoSearch" autocomplete="off" placeholder="Search videos...">
+            </div>
+          </div>
+          <button class="v13-filter-toggle" type="button" id="videoFilterToggle" aria-controls="videoCategories" aria-expanded="false">
+            <span>Categories &amp; Filters</span><span aria-hidden="true">▾</span>
+          </button>
+          <div class="v13-categories category-section" id="videoCategories" aria-label="Video categories"></div>
+        </aside>
+        <section class="v13-results" aria-label="Training video results">
+          <div class="library-results-heading">
+            <div>
+              <p class="eyebrow">Training Videos</p>
+              <h2 id="videoResultsTitle">All Training Videos</h2>
+              <p id="videoResultsDescription">Videos will be added here as they are approved.</p>
+            </div>
+            <div class="v13-view-switch" role="group" aria-label="Choose video library view">
+              <button id="videoCards" type="button" aria-pressed="true">▦ Cards</button>
+              <button id="videoCompact" type="button" aria-pressed="false">☷ Compact</button>
+            </div>
+          </div>
+          <div class="v13-video-grid" id="videoGrid" aria-live="polite"></div>
+          <div class="v13-video-empty" id="videoEmpty">
+            <div class="v13-video-empty-symbol" aria-hidden="true">▶</div>
+            <h3>Training Videos Coming Soon</h3>
+            <p>This part of the Safety Hub is still being developed. Instructional videos, equipment demonstrations, and safe work procedures will be added as they become available and are reviewed by the Safety Department.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog class="v13-video-modal" id="videoDialog" aria-labelledby="videoDialogTitle">
+  <div class="v13-modal-head">
+    <h2 id="videoDialogTitle">Training Video</h2>
+    <button type="button" class="v13-modal-close" id="videoDialogClose" aria-label="Close video">×</button>
+  </div>
+  <div class="v13-modal-frame" id="videoDialogFrame"></div>
+  <p class="v13-modal-description" id="videoDialogDescription"></p>
+</dialog>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="shell footer-inner">
+
+      <div>
+
+        <img
+          src="assets/ridge-rock-logo.png"
+          alt=""
+          aria-hidden="true"
+        >
+
+        <p>
+          Work Safe. Go Home Safe.
+        </p>
+
+      </div>
+
+      <p id="lastUpdated"></p>
+
+    </div>
+
+  </footer>
+
+
+</body>
+</html>
