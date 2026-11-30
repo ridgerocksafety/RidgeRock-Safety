@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let view="cards";
   try{const saved=localStorage.getItem("ridgeRock-v13-view-videos");if(["cards","compact"].includes(saved))view=saved;}catch(_){}
   const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const scrollTo=element=>element?.scrollIntoView({behavior:motionOK?"smooth":"instant",block:"start"});
+  const scrollTo=element=>element?.scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
   const thumb=id=>"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
   const embed=id=>"https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1&autoplay=1";
   const player=v=>'<iframe src="'+embed(v.youtubeId)+'" title="'+safe(v.title)+
@@ -89,13 +89,30 @@ document.addEventListener("DOMContentLoaded", () => {
     sidebar.classList.remove("categories-open");
     filterToggle.setAttribute("aria-expanded","false");
   };
+  const categoryFrame = $("videoCategoryFrame");
+  function afterFilterChange(wasOpen){
+    const navigate=()=>requestAnimationFrame(()=>scrollTo(results));
+    if(wasOpen && motionOK && window.matchMedia("(max-width: 820px)").matches){
+      const completed=e=>{
+        if(e.target!==categoryFrame||e.propertyName!=="max-height")return;
+        categoryFrame.removeEventListener("transitionend",completed);
+        navigate();
+      };
+      categoryFrame.addEventListener("transitionend",completed);
+    }else navigate();
+    window.setTimeout(()=>{grid.style.minHeight="";},motionOK?560:0);
+  }
   function setCategory(c){
+    const wasOpen=sidebar.classList.contains("categories-open");
+    grid.style.minHeight=grid.getBoundingClientRect().height+"px";
     category=c;inlineId=null;closeFilters();render();
-    requestAnimationFrame(()=>scrollTo(results));
+    afterFilterChange(wasOpen);
   }
   function resetFilters(){
+    const wasOpen=sidebar.classList.contains("categories-open");
+    grid.style.minHeight=grid.getBoundingClientRect().height+"px";
     query="";category="all";search.value="";inlineId=null;closeFilters();render();
-    requestAnimationFrame(()=>scrollTo(results));
+    afterFilterChange(wasOpen);
   }
   categories.addEventListener("click",event=>{
     const btn=event.target.closest("button[data-category]");
