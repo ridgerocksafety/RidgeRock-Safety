@@ -245,7 +245,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } = {}) {
 
     const allSelected =
-      !searchMode &&
       selectedCategory === "all";
 
     const allTalksButton = `
@@ -276,7 +275,6 @@ document.addEventListener("DOMContentLoaded", () => {
             categoryCounts[category];
 
           const selected =
-            !searchMode &&
             selectedCategory === category;
 
           return `
@@ -318,17 +316,10 @@ document.addEventListener("DOMContentLoaded", () => {
           () => {
             closeSuggestions();
 
-            searchInput.value = "";
-            searchMode = false;
-
-            updateSearchUI();
-
-            selectedCategory =
-              button.dataset.category;
-
+            // Keep the search term; category and search now work together.
+            selectedCategory = button.dataset.category;
             renderCategories();
             renderResults();
-            scrollToResults();
           }
         );
       });
@@ -387,7 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Open Toolbox Talk
+          Open Talk
           <span aria-hidden="true">↗</span>
         </a>
 
@@ -422,25 +413,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   function getFilteredTalks() {
-    const query =
-      searchInput.value
-        .trim()
-        .toLowerCase();
-
-    if (searchMode && query) {
-      return activeTalks.filter(talk =>
-        talkMatchesQuery(talk, query)
-      );
-    }
-
+    const query = searchInput.value.trim().toLowerCase();
     return activeTalks.filter(talk =>
-      selectedCategory === "all" ||
-      talk.category === selectedCategory
+      (selectedCategory === "all" || talk.category === selectedCategory) &&
+      (!query || talkMatchesQuery(talk, query))
     );
   }
 
 
-  /* SUGGESTION RANKING */
+    /* SUGGESTION RANKING */
 
   function suggestionScore(talk, query) {
     const q =
@@ -866,7 +847,6 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput.value = "";
 
     searchMode = false;
-    selectedCategory = "all";
 
     updateSearchUI();
 
