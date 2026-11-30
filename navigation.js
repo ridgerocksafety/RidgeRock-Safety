@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
       closeDropdowns();
     });
     mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      if (window.matchMedia("(max-width: 800px)").matches) {
+      if (window.matchMedia("(max-width: 760px)").matches) {
         mainNav.classList.remove("open");
         menuButton.setAttribute("aria-expanded", "false");
       }
