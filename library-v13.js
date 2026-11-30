@@ -135,6 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
       anchor("Open Complete Package",pdf(p.fileName),true)+'</article>';
   };
   function renderCategories(){
+    const categoryScroll = categoryList.scrollTop;
     categoryList.innerHTML=['all',...categories].map(c=>{
       const isAll=c==='all';
       const label=isAll?(isTalks?'All Talks':'All SDS'):c;
@@ -143,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
         String(c===selectedCategory)+'" data-category="'+safe(c)+'"><span>'+
         safe(label)+'</span><span class="v13-category-count">'+amount+'</span></button>';
     }).join("");
+    categoryList.scrollTop = categoryScroll;
     const active=selectedCategory!=="all"||Boolean(query.trim());
     clearFilters.disabled=!active;
     filterLabel.textContent=selectedCategory==="all"
