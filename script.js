@@ -549,6 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const popupAnnouncements =
     activeAnnouncements.filter(item =>
+      data.announcementPopupsEnabled !== false &&
       item.popup === true &&
       !wasPopupDismissed(item)
     );
