@@ -413,11 +413,13 @@ const safetyHubData = {
       to employees who previously dismissed it.
   */
 
+  // Master switch for all announcement popups. Individual campaigns still use popup: true.
   announcementPopupsEnabled: false,
 
   announcements: [
     {
       id: "training-video-library-launch",
+      icon: "video",
       title: "New Safety Training Video Library",
       description: "Explore instructional videos on trench safety, equipment and safe driving procedures. New training resources will be added as they are reviewed.",
       category: "New Resource",
@@ -449,6 +451,7 @@ const safetyHubData = {
     },
     {
       id: "near-miss-reporting-reminder",
+      icon: "report",
       title: "Report Near Misses & Close Calls",
       description: "Spotted a close call or unsafe condition? Report it so we can address the hazard before someone gets hurt.",
       category: "Safety Reminder",
