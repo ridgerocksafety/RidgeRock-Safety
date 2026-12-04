@@ -413,7 +413,22 @@ const safetyHubData = {
       to employees who previously dismissed it.
   */
 
+  announcementPopupsEnabled: false,
+
   announcements: [
+    {
+      id: "training-video-library-launch",
+      title: "New Safety Training Video Library",
+      description: "Explore instructional videos on trench safety, equipment and safe driving procedures. New training resources will be added as they are reviewed.",
+      category: "New Resource",
+      buttonText: "Explore Training Videos",
+      url: "training-videos.html",
+      active: true,
+      featured: true,
+      startDate: "2026-12-04",
+      endDate: null,
+      popup: false
+    },
     {
       id: "foreman-safety-survey-2026",
       title: "Anonymous Foreman Safety Survey",
@@ -422,13 +437,13 @@ const safetyHubData = {
       buttonText: "Take Anonymous Survey",
       url: "https://forms.cloud.microsoft/r/TdX0A0JERg",
 
-      active: true,
+      active: false,
       featured: true,
 
       startDate: "2026-10-21",
       endDate: null,
 
-      popup: true,
+      popup: false,
       popupType: "corner",
       popupVersion: 1
     },
@@ -458,7 +473,7 @@ const safetyHubData = {
       buttonText: "Share Feedback",
       url: "https://forms.cloud.microsoft/r/Lfj9UGA7SE",
 
-      active: true,
+      active: false,
       featured: false,
 
       startDate: "2026-10-21",
