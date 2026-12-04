@@ -411,39 +411,65 @@ document.addEventListener("DOMContentLoaded", () => {
     RENDER HOMEPAGE ANNOUNCEMENTS
   */
 
-  const announcementIcons = {
-    video: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
-    report: '<path d="M10.3 4.9 2.8 18a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L13.7 4.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/>',
-    update: '<path d="M3 11v2a2 2 0 0 0 2 2h3l9 4V5l-9 4H5a2 2 0 0 0-2 2ZM8 15l2 5h3"/><path d="M21 9v6"/>'
-  };
+  const announcementsGrid =
+    $("#announcementsGrid");
 
-  const announcementsGrid = $("#announcementsGrid");
-  const announcementsSection = $("#announcements");
+  const announcementsSection =
+    $("#announcements");
 
   if (announcementsGrid) {
-    if (activeAnnouncements.length === 0) {
-      if (announcementsSection) announcementsSection.hidden = true;
-    } else {
-      announcementsGrid.innerHTML = activeAnnouncements.map(item => {
-        const icon = item.icon === "video" ? announcementIcons.video
-          : item.icon === "report" ? announcementIcons.report
-          : announcementIcons.update;
 
-        return `
-          <article class="announcement-card ${item.featured ? "announcement-featured" : ""}">
-            <span class="announcement-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                stroke-linecap="round" stroke-linejoin="round" focusable="false">${icon}</svg>
-            </span>
-            <div class="announcement-content">
-              <span class="announcement-category">${escapeHTML(item.category || "Announcement")}</span>
-              <h3>${escapeHTML(item.title)}</h3>
-              <p>${escapeHTML(item.description || "")}</p>
+    if (activeAnnouncements.length === 0) {
+      if (announcementsSection) {
+        announcementsSection.hidden = true;
+      }
+    }
+
+    else {
+      announcementsGrid.innerHTML =
+        activeAnnouncements
+          .map(item => `
+
+            <article
+              class="announcement-card ${
+                item.featured
+                  ? "announcement-featured"
+                  : ""
+              }"
+            >
+
+              <div class="announcement-card-top">
+
+                <span class="announcement-category">
+                  ${escapeHTML(item.category || "Announcement")}
+                </span>
+
+                ${
+                  item.featured
+                    ? `
+                      <span class="announcement-featured-label">
+                        Featured
+                      </span>
+                    `
+                    : ""
+                }
+
+              </div>
+
+              <h3>
+                ${escapeHTML(item.title)}
+              </h3>
+
+              <p>
+                ${escapeHTML(item.description)}
+              </p>
+
               ${announcementLink(item)}
-            </div>
-          </article>
-        `;
-      }).join("");
+
+            </article>
+
+          `)
+          .join("");
     }
   }
 
