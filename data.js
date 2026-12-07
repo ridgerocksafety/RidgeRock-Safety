@@ -12,7 +12,7 @@
 */
 
 const safetyHubData = {
-  lastUpdated: "November 30, 2026",
+  lastUpdated: "December 7, 2026",
 
   quickLinks: [
     {
@@ -376,6 +376,24 @@ const safetyHubData = {
       description: "OSHA trench entry and exit requirements, correct ladder height and placement, ladder inspections, and foreman coordination with superintendents to ensure safe access.",
       fileName: "Toolbox Talk 027 - TRENCH LADDER SAFETY & ACCESS.pdf",
       keywords: "trench ladder safety access egress excavation 4 foot depth 25 foot lateral travel 3 foot ladder extension OSHA 1926.651(c)(2) 1926.1053 ladder inspection placement competent person foreman superintendent",
+      active: true
+    },
+    {
+      number: 28,
+      title: "Safe Driving — Samsara Safety Expectations",
+      category: "Vehicle Safety",
+      description: "Reinforcing posted speed limits, mandatory seat belt use, phone-free driving, safe following distances, and driver and foreman accountability.",
+      fileName: "Toolbox Talk 028 - SAFE DRIVING — SAMSARA SAFETY EXPECTATIONS.pdf",
+      keywords: "samsara safe driving vehicle safety speeding speed limits seat belts seatbelt phone usage distraction inattentive driving dump trucks following distance driver foreman",
+      active: true
+    },
+    {
+      number: 29,
+      title: "Safety Glasses — Protect Your Vision",
+      category: "PPE",
+      description: "Construction eye injury statistics, jobsite eye hazards, proper protective eyewear, and mandatory safety glasses before exiting vehicles or equipment.",
+      fileName: "Toolbox Talk 029 - Safety Glasses 2.pdf",
+      keywords: "safety glasses eye protection vision eyesight eye injury prevention PPE Z87+ protective eyewear prescription goggles dust gravel flying debris concrete asphalt foreman compliance",
       active: true
     }
   ],
