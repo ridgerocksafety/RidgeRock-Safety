@@ -100,7 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const linkClass =
       item.disabled
         ? "button button-muted"
-        : "button button-primary";
+        : item.buttonStyle === "red-tag"
+          ? "button button-red-tag"
+          : "button button-primary";
 
     let attributes = "";
 
