@@ -50,12 +50,13 @@ const safetyHubData = {
       active: true
     },
     {
-      title: "Incident Guide",
-      description: "Immediate response guidance to help you take the right steps, make the right calls, and keep the situation under control.",
-      url: "incident-response.html",
-      buttonText: "View Guide",
-      icon: "+",
+      title: "Equipment Red Tag",
+      description: "Document unsafe equipment removed from service or an authorized red tag removal. Review placement and clearance procedures.",
+      url: "shop.html",
+      buttonText: "Open Red Tag Center",
+      icon: "!",
       theme: "red",
+      buttonStyle: "red-tag",
       active: true
     },
     {
@@ -92,14 +93,13 @@ const safetyHubData = {
       disabled: true
     },
     {
-      title: "Safety Plans",
-      description: "Jobsite-specific plans, emergency plans, and safety documentation.",
-      url: "#",
-      buttonText: "Coming Soon",
-      icon: "S",
-      theme: "teal",
-      active: true,
-      disabled: true
+      title: "Incident Guide",
+      description: "Immediate response guidance to help you take the right steps, make the right calls, and keep the situation under control.",
+      url: "incident-response.html",
+      buttonText: "View Guide",
+      icon: "+",
+      theme: "red",
+      active: true
     },
     {
       title: "Training Videos",
