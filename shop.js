@@ -1,0 +1,2 @@
+"use strict";
+document.addEventListener("DOMContentLoaded",()=>{const raw=typeof safetyHubData!=="undefined"?safetyHubData.equipmentRedTagFormUrl:"";let url;try{url=new URL(raw);if(url.protocol!=="https:"||!["forms.cloud.microsoft","forms.office.com","forms.microsoft.com"].includes(url.hostname))return;}catch{return;}document.querySelectorAll("[data-red-tag-form]").forEach(a=>{a.href=url.href;a.target="_blank";a.rel="noopener noreferrer";a.hidden=false;});document.querySelectorAll("[data-red-tag-pending]").forEach(el=>el.hidden=true);});
