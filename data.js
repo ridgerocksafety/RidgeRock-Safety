@@ -56,7 +56,6 @@ const safetyHubData = {
       buttonText: "Open Red Tag Center",
       icon: "!",
       theme: "red",
-      buttonStyle: "red-tag",
       active: true
     },
     {
