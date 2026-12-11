@@ -12,9 +12,11 @@
 */
 
 const safetyHubData = {
-  lastUpdated: "December 7, 2026",
+  lastUpdated: "December 11, 2026",
+  equipmentRedTagFormUrl: "", // Add the Microsoft Forms response URL before release.
 
   quickLinks: [
+    { label: "Shop & Equipment", target: "shop.html", icon: "E" },
     {
       label: "Report a Near Miss",
       target: "#reporting",
@@ -434,6 +436,7 @@ const safetyHubData = {
   announcementPopupsEnabled: false,
 
   announcements: [
+    { id: "shop-equipment-launch", title: "New Shop & Equipment Safety Section", description: "Find red tag requirements, placement and removal procedures, and equipment reporting resources in one place.", category: "New Resource", buttonText: "Explore Shop & Equipment", url: "shop.html", active: true, featured: true, startDate: "2026-12-11", endDate: null, popup: false },
     {
       id: "training-video-library-launch",
       title: "New Safety Training Video Library",
@@ -442,7 +445,7 @@ const safetyHubData = {
       buttonText: "Explore Training Videos",
       url: "training-videos.html",
       active: true,
-      featured: true,
+      featured: false,
       startDate: "2026-12-04",
       endDate: null,
       popup: false
@@ -473,7 +476,7 @@ const safetyHubData = {
       buttonText: "Report a Near Miss",
       url: "https://forms.cloud.microsoft/r/jYkmUAKjwm",
 
-      active: true,
+      active: false,
       featured: false,
 
       startDate: "2026-10-21",
