@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ["Home", "index.html"],
         ["Safety Reporting", "index.html#reporting"],
         ["Incident Guide", "incident-response.html"],
+        ["Shop & Equipment", "shop.html"],
         ["Safety Contacts", "index.html#contacts"],
         ["Safety Feedback", "index.html#feedback"]
       ]
