@@ -2271,3 +2271,7 @@ input {
   }
 }
 
+
+/* Version 1.4 quick access: five links without crowding tablet layouts. */
+@media(min-width:1000px){.quick-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:999px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
