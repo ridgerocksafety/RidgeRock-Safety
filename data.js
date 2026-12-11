@@ -13,7 +13,7 @@
 
 const safetyHubData = {
   lastUpdated: "December 11, 2026",
-  equipmentRedTagFormUrl: "", // Add the Microsoft Forms response URL before release.
+  equipmentRedTagFormUrl: "https://forms.cloud.microsoft/r/GqmakNpn3X",
 
   quickLinks: [
     { label: "Shop & Equipment", target: "shop.html", icon: "E" },
