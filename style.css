@@ -2275,3 +2275,9 @@ input {
 /* Version 1.4 quick access: five links without crowding tablet layouts. */
 @media(min-width:1000px){.quick-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:999px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Equipment red tag actions */
+.button.button-red-tag{background:#b52b36;color:#fff;border:1px solid #b52b36;box-shadow:0 2px 8px rgba(7,24,43,.12)}
+.button.button-red-tag:hover{background:#94222c;color:#fff;border-color:#94222c}
+.button.button-red-tag:focus-visible{outline:3px solid #e98a91;outline-offset:3px}
+.main-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
