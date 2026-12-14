@@ -69,6 +69,15 @@ document.addEventListener("DOMContentLoaded", () => {
       '</div>' +
     '</div>';
 
+  // Opt-in developer preview. Not a security boundary; normal visitors see no link.
+  if (new URLSearchParams(window.location.search).get("dev") === "1") {
+    const preview = document.createElement("a");
+    preview.href = "toolbox-preview.html?mode=pdf&id=030";
+    preview.textContent = "⚙ Developer Preview";
+    preview.style.cssText = "font-size:11px;color:#c5d5e4;text-decoration:underline;text-underline-offset:3px;";
+    footer.querySelector(".footer-v13-legal").append(preview);
+  }
+
   // The current page gets an accent; homepage section links are also
   // highlighted when their actual section is selected.
   const updateCurrentLink = () => {
