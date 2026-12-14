@@ -12,7 +12,7 @@
 */
 
 const safetyHubData = {
-  lastUpdated: "December 11, 2026",
+  lastUpdated: "December 14, 2026",
   equipmentRedTagFormUrl: "https://forms.cloud.microsoft/r/GqmakNpn3X",
 
   quickLinks: [
@@ -395,6 +395,15 @@ const safetyHubData = {
       description: "Construction eye injury statistics, jobsite eye hazards, proper protective eyewear, and mandatory safety glasses before exiting vehicles or equipment.",
       fileName: "Toolbox Talk 029 - Safety Glasses 2.pdf",
       keywords: "safety glasses eye protection vision eyesight eye injury prevention PPE Z87+ protective eyewear prescription goggles dust gravel flying debris concrete asphalt foreman compliance",
+      active: true
+    },
+    {
+      number: 30,
+      title: "Winter Driving — Snow, Ice & Slippery Roads",
+      category: "Vehicle Safety",
+      description: "Recognizing winter driving hazards, inspecting vehicles before travel, reducing speed, increasing following distance, and maintaining control of trucks and trailers on snowy or icy roads.",
+      fileName: "2026-12-14 Toolbox Talk 030 - Winter Driving Safety.pdf",
+      keywords: "winter driving snow ice black ice slippery roads vehicle safety traction tire chains following distance braking skid dump trucks trailers pre-trip inspection reduced visibility hazardous weather",
       active: true
     }
   ],
