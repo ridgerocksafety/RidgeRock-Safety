@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Toolbox Talk Preview | Ridge Rock Safety Hub</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="toolbox-preview-content.js" defer></script>
+<style>
+[hidden]{display:none!important}
+.preview-header{background:var(--navy-950);color:white;padding:16px 0}
+.preview-header .shell{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.preview-header img{width:210px;max-width:55vw;height:auto;display:block}
+.preview-header a{font-weight:750;font-size:14px;text-decoration:none}
+.preview-shell{max-width:1000px;padding:30px 0 48px}
+.preview-notice{font-size:13px;color:var(--muted);margin:0 0 18px}
+.preview-controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:24px}
+.preview-controls label{font-size:12px;font-weight:800;color:var(--muted);display:block;margin:0 0 5px}
+.preview-select{flex:1 1 270px;min-width:0}
+.preview-select select{font:inherit;width:100%;max-width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+.preview-switch{display:flex;flex-wrap:wrap;gap:6px}
+.preview-switch a,.lang-switch button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy-900);padding:10px 13px;font:inherit;font-size:13px;font-weight:800;text-decoration:none;cursor:pointer}
+.preview-switch [aria-current=page],.lang-switch [aria-pressed=true]{background:var(--navy-900);color:white;border-color:var(--navy-900)}
+.preview-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+.preview-title{padding:clamp(20px,4vw,38px);border-bottom:1px solid var(--line)}
+.preview-title .eyebrow{color:var(--blue-600)}
+.preview-title h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:-.035em;margin:6px 0 12px}
+.preview-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.preview-meta p{margin:0;color:var(--muted);font-size:14px}
+.preview-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.preview-links a{font-weight:800;color:var(--blue-600);font-size:14px}
+.lang-switch{display:flex;gap:6px;margin-top:18px}
+.pdf-frame{padding:14px;background:#e7edf3}
+.pdf-frame iframe{display:block;width:100%;height:clamp(480px,78vh,1050px);border:0;background:white;border-radius:6px}
+.pdf-hint{margin:0 0 12px;font-size:13px;color:var(--slate-700)}
+.native-body{max-width:820px;margin:0 auto;padding:10px clamp(20px,4vw,38px) 28px}
+.talk-section{padding:24px 0;border-bottom:1px solid var(--line)}
+.talk-section:last-of-type{border:0}
+.talk-section h2{display:flex;gap:10px;align-items:center;color:var(--navy-900);font-size:clamp(18px,2.6vw,23px);line-height:1.25;margin:0 0 14px}
+.section-icon{display:inline-grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:var(--blue-100);color:var(--blue-600);font-weight:900}
+.talk-section p,.talk-section li{font-size:clamp(16px,2vw,18px);line-height:1.65}
+.talk-section p{margin:0 0 12px}
+.talk-section p:last-child{margin-bottom:0}
+.talk-section ul{margin:0;padding-left:23px}
+.talk-section li+li{margin-top:10px}
+.talk-section strong{color:var(--navy-900)}
+.talk-section.remember{background:var(--navy-900);color:white;padding:22px;border-radius:12px;margin:20px 0 0}
+.talk-section.remember h2{color:white}
+.talk-section.remember p{font-weight:700}
+.talk-sources{color:var(--muted);font-size:12px;line-height:1.6;margin:20px 0 0}
+.preview-doc{border-top:1px solid var(--line);padding:clamp(20px,4vw,32px);background:var(--blue-100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.preview-doc h2{margin:0 0 6px;color:var(--navy-900);font-size:21px}
+.preview-doc p{margin:0;max-width:650px}
+.preview-doc .button{flex:0 0 auto}
+.preview-test-warning{font-size:12px;color:var(--muted);margin:12px 0 0}
+.preview-error{padding:24px;color:var(--muted)}
+.preview-foot{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:600px){.preview-shell{padding-top:18px}.preview-controls{padding:12px}.preview-switch{width:100%}.preview-switch a{flex:1;text-align:center}.pdf-frame{padding:8px}.pdf-frame iframe{height:65vh;min-height:360px}.preview-doc .button{width:100%}.preview-header img{width:175px}}
+@media print{.preview-header,.preview-controls,.preview-notice,.preview-doc,.preview-test-warning,.preview-foot,.preview-links,.lang-switch{display:none!important}.preview-shell{width:100%;max-width:none;padding:0}.preview-card{border:0;box-shadow:none}.talk-section{break-inside:avoid}.talk-section.remember{background:white;color:#000;border:1px solid #ccc}.talk-section.remember h2{color:#000}}
+</style>
+</head>
+<body>
+<header class="preview-header"><div class="shell"><a href="index.html?dev=1" aria-label="Safety Hub home"><img src="assets/ridge-rock-logo.png" alt="Ridge Rock LLC"></a><a href="index.html?dev=1">← Back to Safety Hub</a></div></header>
+<main class="shell preview-shell">
+<p class="preview-notice">Developer preview · Existing employee links are unchanged. This is not an access-controlled page.</p>
+<div class="preview-controls">
+<div class="preview-select"><label for="talkPicker">Toolbox Talk</label><select id="talkPicker"></select></div>
+<div><label>Viewing format</label><nav class="preview-switch" aria-label="Viewing format"><a id="pdfMode" href="?mode=pdf&id=030">1 · Embedded PDF</a><a id="nativeMode" href="?mode=native&id=030">2 · Native page</a></nav></div>
+</div>
+<article class="preview-card" id="talkCard" hidden>
+<header class="preview-title">
+<p class="eyebrow" id="talkNumber"></p>
+<h1 id="talkTitle"></h1>
+<div class="preview-meta"><p id="talkCategory"></p><div class="preview-links"><a id="openPdf" target="_blank" rel="noopener noreferrer">Open original PDF ↗</a><a id="downloadPdf" download>Download PDF ↓</a></div></div>
+<div class="lang-switch" id="languageSwitch" role="group" aria-label="Reading language" hidden><button type="button" id="english" aria-pressed="true">English</button><button type="button" id="spanish" aria-pressed="false">Español</button></div>
+</header>
+<div class="pdf-frame" id="pdfPanel" hidden><p class="pdf-hint">The original bilingual PDF is displayed below. On phones or tablets that cannot display all pages, use “Open original PDF” above.</p><iframe id="pdfFrame" title="Toolbox Talk PDF"></iframe></div>
+<div class="native-body" id="nativePanel" hidden></div>
+<section class="preview-doc"><div><h2 id="docTitle">Toolbox Talk Documentation</h2><p id="docText">After reviewing and discussing this talk with your crew, complete the required documentation.</p><p><strong id="docID"></strong></p></div><a class="button button-primary" id="docLink" href="https://forms.cloud.microsoft/r/Q3wMn0mKvE" target="_blank" rel="noopener noreferrer">Complete Documentation ↗</a></section>
+</article>
+<p class="preview-error" id="error" role="status" hidden></p>
+<p class="preview-test-warning">Testing only: the documentation button opens the real Microsoft Form. Please do not submit test responses. The talk ID is shown here but is not prefilled in Forms.</p>
+<p class="preview-foot">Ridge Rock Safety Hub · Preview environment</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const el=id=>document.getElementById(id);
+  const p=new URLSearchParams(location.search);
+  const mode=p.get("mode")==="native"?"native":"pdf";
+  const talks=safetyHubData.toolboxTalks.filter(t=>t.active!==false).sort((a,b)=>b.number-a.number);
+  const number=n=>String(n).padStart(3,"0");
+  const content=toolboxPreviewContent;
+  const requested=p.has("id")?Number(p.get("id")):30;
+  const talk=talks.find(t=>t.number===requested);
+  const url=(m,n,lang)=>"?"+new URLSearchParams({mode:m,id:number(n),...(lang==="es"?{lang:"es"}:{})}).toString();
+  for(const t of talks){const o=document.createElement("option");o.value=String(t.number);o.textContent=number(t.number)+" — "+t.title;el("talkPicker").append(o);}
+  el("talkPicker").addEventListener("change",()=>location.href=url(mode,Number(el("talkPicker").value)));
+  if(!talk){el("error").hidden=false;el("error").textContent="This toolbox talk is not available. Choose another talk above.";return;}
+  el("talkPicker").value=String(talk.number);
+  el("pdfMode").href=url("pdf",talk.number);el("nativeMode").href=url("native",talk.number);
+  el(mode==="pdf"?"pdfMode":"nativeMode").setAttribute("aria-current","page");
+  const pdf="toolbox-talks/"+encodeURIComponent(talk.fileName);
+  el("openPdf").href=pdf;el("downloadPdf").href=pdf;el("downloadPdf").download=talk.fileName;
+  el("talkNumber").textContent="TOOLBOX TALK #"+number(talk.number);
+  el("talkTitle").textContent=talk.title;el("talkCategory").textContent=talk.category;
+  el("docID").textContent="Toolbox Talk ID: "+number(talk.number);
+  el("talkCard").hidden=false;
+  if(mode==="pdf"){el("pdfPanel").hidden=false;el("pdfFrame").src=pdf;return;}
+  const panel=el("nativePanel");panel.hidden=false;
+  if(!content[talk.number]){
+    const msg=document.createElement("p");msg.className="preview-error";msg.textContent="Native content is currently available for TBT 030 only. Select TBT 030 above or switch to Embedded PDF to view this talk.";
+    const link=document.createElement("a");link.className="button button-primary";link.href=url("native",30);link.textContent="Preview TBT 030";panel.append(msg,link);
+    document.querySelector(".preview-doc").hidden=true;return;
+  }
+  el("languageSwitch").hidden=false;
+  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+  function render(lang){
+    const translated=lang==="es";const data=content[talk.number][lang];
+    document.documentElement.lang=lang;
+    el("english").setAttribute("aria-pressed",String(!translated));el("spanish").setAttribute("aria-pressed",String(translated));
+    el("talkNumber").textContent=(translated?"CHARLA DE SEGURIDAD #":"TOOLBOX TALK #")+number(talk.number);
+    el("talkTitle").textContent=data.title;el("talkCategory").textContent=translated?"Seguridad vehicular":talk.category;
+    el("docTitle").textContent=translated?"Documentación de la charla":"Toolbox Talk Documentation";
+    el("docText").textContent=translated?"Después de revisar y discutir esta charla con su cuadrilla, complete la documentación requerida.":"After reviewing and discussing this talk with your crew, complete the required documentation.";
+    el("docID").textContent=(translated?"ID de la charla: ":"Toolbox Talk ID: ")+number(talk.number);
+    el("docLink").textContent=translated?"Completar documentación ↗":"Complete Documentation ↗";
+    el("openPdf").textContent=translated?"Abrir PDF original ↗":"Open original PDF ↗";el("downloadPdf").textContent=translated?"Descargar PDF ↓":"Download PDF ↓";
+    panel.replaceChildren();
+    data.sections.forEach((s,i)=>{
+      const section=node("section",undefined,"talk-section"+(i===data.sections.length-1?" remember":""));
+      const heading=node("h2"),icon=node("span",s.icon,"section-icon");icon.setAttribute("aria-hidden","true");heading.append(icon,document.createTextNode(s.heading));section.append(heading);
+      (s.paragraphs||[]).forEach(t=>section.append(node("p",t)));
+      if(s.bullets){const list=node("ul");s.bullets.forEach(([lead,body])=>{const li=node("li");li.append(node("strong",lead+": "),document.createTextNode(body));list.append(li);});section.append(list);}
+      if(s.questions){const list=node("ul");s.questions.forEach(q=>list.append(node("li",q)));section.append(list);}
+      panel.append(section);
+    });
+    panel.append(node("p",(translated?"Fuentes: ":"Sources: ")+data.sources,"talk-sources"));
+    history.replaceState(null,"",url("native",talk.number,lang));
+  }
+  el("english").addEventListener("click",()=>render("en"));el("spanish").addEventListener("click",()=>render("es"));render(p.get("lang")==="es"?"es":"en");
+});
+</script>
+</body>
+</html>
