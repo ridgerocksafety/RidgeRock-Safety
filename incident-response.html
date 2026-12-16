@@ -20,7 +20,7 @@
 
   <meta
     name="description"
-    content="Ridge Rock incident response guidance for injuries, utility strikes, vehicle accidents, property damage, equipment damage, and environmental incidents, and active threats."
+    content="Ridge Rock incident response guidance for injuries, utility strikes, vehicle accidents, property damage, equipment damage, and environmental incidents and active threats."
   >
 
   <title>Incident Guide | Ridge Rock Safety Hub</title>
@@ -59,30 +59,12 @@
   <script src="footer-v13.js" defer></script>
   <script src="navigation.js" defer></script>
   <style>
-    .active-threat-notice { margin: 18px 0; padding: 14px 16px; border-left: 4px solid var(--red-600, #b91c1c); border-radius: 8px; background: #fff; color: #422020; line-height: 1.5; }
-    .active-threat-notice a { display: inline-block; color: #991b1b; font-weight: 800; text-decoration: underline; }
     .active-threat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
     .active-threat-step { padding: 15px; border: 1px solid #e3d6d6; border-top: 3px solid var(--red-600, #b91c1c); background: #fff; border-radius: 10px; }
     .active-threat-step h3 { color: #991b1b; margin: 0 0 8px; }
     .active-threat-step p { margin: 0; line-height: 1.5; }
     @media (max-width: 760px) { .active-threat-grid { grid-template-columns: 1fr; } }
-    #activeThreatInstructions { scroll-margin-top: 110px; }
   </style>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const link = document.getElementById("activeThreatQuickLink");
-      const panel = document.getElementById("activeThreatInstructions");
-      const button = document.querySelector('[aria-controls="activeThreatInstructions"]');
-      if (link && panel && button) {
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          if (panel.hidden) button.click();
-          button.focus({ preventScroll: true });
-          button.scrollIntoView({ block: "center" });
-        });
-      }
-    });
-  </script>
 </head>
 
 
@@ -150,9 +132,9 @@
         </h1>
 
         <p>
-          Find quick guidance for workplace incidents and emergencies.
-          Protect yourself and others first, get emergency assistance when needed,
-          and handle documentation once it is safe.
+          Know what to do in the event of a workplace incident or emergency.
+          Review immediate response steps, notification procedures,
+          and guidance for specific situations.
         </p>
 
       </div>
@@ -194,8 +176,6 @@
           </div>
 
 
-          <p class="active-threat-notice"><strong>Active violence or armed threat?</strong> Get to safety first. Do not attempt to secure the area or delay escape for company notifications. <a href="#activeThreatInstructions" id="activeThreatQuickLink">View active-threat guidance →</a></p>
-
           <div class="immediate-steps">
 
             <div class="immediate-step">
@@ -204,13 +184,13 @@
 
               <div>
                 <h3>
-                  Stop Work &amp; Make the Area Safe
+                  Stop Work &amp; Protect Yourself and Others
                 </h3>
 
                 <p>
-                  Stop affected work and address immediate hazards only
-                  when it can be done safely. Keep others away from the
-                  hazard.
+                  Stop affected work if safe to do so. Move away from immediate
+                  danger and keep others away from hazards. Make the area safe
+                  only when it can be done without putting anyone at risk.
                 </p>
               </div>
 
@@ -245,7 +225,7 @@
                 </h3>
 
                 <p>
-                  Notify your Foreman immediately so the
+                  Notify your Foreman as soon as it is safe so the
                   proper response can be coordinated.
                 </p>
               </div>
@@ -386,12 +366,12 @@
             </p>
 
             <h2>
-              What happened?
+              Incident-Specific Response
             </h2>
 
             <p>
-              Select the situation that best matches your emergency or incident.
-              Do not delay getting to safety or contacting emergency services to read this guide.
+              Review the steps to follow if any of the following incidents
+              or emergencies occur.
             </p>
 
           </div>
