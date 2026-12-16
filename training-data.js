@@ -20,7 +20,7 @@
   manufacturer-specific assembly instructions, tabulated data or supervision.
 */
 const trainingVideoData = {
-  lastUpdated: "November 30, 2026",
+  lastUpdated: "December 16, 2026",
   categories: [
     "Excavation",
     "Heavy Equipment",
@@ -28,6 +28,7 @@ const trainingVideoData = {
     "Traffic Control",
     "PPE",
     "Tools & Equipment",
+    "Emergency Response",
     "General Safety"
   ],
   videos: [
@@ -74,6 +75,15 @@ const trainingVideoData = {
       category: "Vehicle Safety",
       source: "YouTube",
       youtubeId: "9_gPVC0Ba2w",
+      active: true
+    },
+    {
+      id: "active-shooter-open-spaces",
+      title: "Run. Hide. Fight. – Open Spaces",
+      description: "FBI training on responding to an active shooter in open spaces, including safe evacuation, seeking protection, last-resort self-defense and emergency response.",
+      category: "Emergency Response",
+      source: "Federal Bureau of Investigation (FBI)",
+      youtubeId: "pDZGYFLC-pM",
       active: true
     }
   ]
