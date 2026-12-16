@@ -20,10 +20,10 @@
 
   <meta
     name="description"
-    content="Ridge Rock incident response guidance for injuries, utility strikes, vehicle accidents, property damage, equipment damage, and environmental incidents."
+    content="Ridge Rock incident response guidance for injuries, utility strikes, vehicle accidents, property damage, equipment damage, and environmental incidents, and active threats."
   >
 
-  <title>Incident Response | Ridge Rock Safety Hub</title>
+  <title>Incident Guide | Ridge Rock Safety Hub</title>
 
   <link
     rel="apple-touch-icon"
@@ -58,6 +58,31 @@
   <link rel="stylesheet" href="footer-v13.css">
   <script src="footer-v13.js" defer></script>
   <script src="navigation.js" defer></script>
+  <style>
+    .active-threat-notice { margin: 18px 0; padding: 14px 16px; border-left: 4px solid var(--red-600, #b91c1c); border-radius: 8px; background: #fff; color: #422020; line-height: 1.5; }
+    .active-threat-notice a { display: inline-block; color: #991b1b; font-weight: 800; text-decoration: underline; }
+    .active-threat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .active-threat-step { padding: 15px; border: 1px solid #e3d6d6; border-top: 3px solid var(--red-600, #b91c1c); background: #fff; border-radius: 10px; }
+    .active-threat-step h3 { color: #991b1b; margin: 0 0 8px; }
+    .active-threat-step p { margin: 0; line-height: 1.5; }
+    @media (max-width: 760px) { .active-threat-grid { grid-template-columns: 1fr; } }
+    #activeThreatInstructions { scroll-margin-top: 110px; }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const link = document.getElementById("activeThreatQuickLink");
+      const panel = document.getElementById("activeThreatInstructions");
+      const button = document.querySelector('[aria-controls="activeThreatInstructions"]');
+      if (link && panel && button) {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (panel.hidden) button.click();
+          button.focus({ preventScroll: true });
+          button.scrollIntoView({ block: "center" });
+        });
+      }
+    });
+  </script>
 </head>
 
 
@@ -121,13 +146,13 @@
         </p>
 
         <h1>
-          What to Do After an Incident
+          Incident &amp; Emergency Response Guide
         </h1>
 
         <p>
-          Use this page for quick response guidance. Take care of the
-          immediate situation and make the required calls before worrying
-          about documentation.
+          Find quick guidance for workplace incidents and emergencies.
+          Protect yourself and others first, get emergency assistance when needed,
+          and handle documentation once it is safe.
         </p>
 
       </div>
@@ -168,6 +193,8 @@
 
           </div>
 
+
+          <p class="active-threat-notice"><strong>Active violence or armed threat?</strong> Get to safety first. Do not attempt to secure the area or delay escape for company notifications. <a href="#activeThreatInstructions" id="activeThreatQuickLink">View active-threat guidance →</a></p>
 
           <div class="immediate-steps">
 
@@ -363,8 +390,8 @@
             </h2>
 
             <p>
-              Once the immediate situation is being handled, select the
-              incident type below for additional guidance.
+              Select the situation that best matches your emergency or incident.
+              Do not delay getting to safety or contacting emergency services to read this guide.
             </p>
 
           </div>
@@ -374,6 +401,60 @@
 
         <div class="incident-type-list">
 
+
+
+          <!-- ACTIVE THREAT / SHOOTER -->
+          <article class="incident-type-card">
+            <button class="incident-type-button" type="button" aria-expanded="false" aria-controls="activeThreatInstructions">
+              <span class="incident-type-icon incident-icon-red" aria-hidden="true">!</span>
+              <span class="incident-type-copy">
+                <strong>Active Threat / Shooter</strong>
+                <small>Active violence, armed threat, or immediate danger to life</small>
+              </span>
+              <span class="incident-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="incident-instructions" id="activeThreatInstructions" hidden>
+              <div class="instruction-group instruction-immediate">
+                <span class="instruction-label">Immediate</span>
+                <h3>Protect yourself. Get away from the threat.</h3>
+                <p>Do not investigate, approach the threat, or delay getting to safety to shut down equipment or notify a supervisor.</p>
+                <div class="active-threat-grid">
+                  <div class="active-threat-step">
+                    <h3>01 &nbsp; RUN</h3>
+                    <p>Escape if a safe route is available. Leave belongings behind. Move away from danger, including at open jobsites. Warn others if safe, without delaying your escape.</p>
+                  </div>
+                  <div class="active-threat-step">
+                    <h3>02 &nbsp; HIDE</h3>
+                    <p>If escape is unsafe, get out of sight. Secure and barricade doors if possible, silence your phone (including vibration), and remain quiet.</p>
+                  </div>
+                  <div class="active-threat-step">
+                    <h3>03 &nbsp; FIGHT</h3>
+                    <p>Defend yourself only as a last resort when your life is in immediate danger and you cannot safely escape or hide.</p>
+                  </div>
+                </div>
+                <h3>Call 911 when safe to do so.</h3>
+                <p>Give the dispatcher your exact jobsite address or location, what you observed, and any known injuries. Follow dispatcher instructions.</p>
+              </div>
+              <div class="instruction-group">
+                <span class="instruction-label">Law Enforcement</span>
+                <ul>
+                  <li>Keep empty hands visible and follow officers’ instructions.</li>
+                  <li>Avoid sudden movements toward responding officers.</li>
+                  <li>Do not return to the affected area until authorities confirm it is safe.</li>
+                </ul>
+              </div>
+              <div class="instruction-group">
+                <span class="instruction-label">When Safe</span>
+                <ul>
+                  <li>Notify your Foreman, Superintendent, and Safety Department once you are safe.</li>
+                  <li>Help account for crew members from a safe location. Report missing or injured people to emergency responders; do not re-enter to search.</li>
+                  <li>Provide first aid within your training only when the area is safe.</li>
+                  <li>Report threatening behavior that does not present immediate danger to your supervisor and Safety. Call 911 for immediate danger.</li>
+                </ul>
+                <a class="button button-outline" href="https://www.fbi.gov/how-we-can-help-you/active-shooter-safety-resources/active-shooter-event-quick-reference-guide" target="_blank" rel="noopener noreferrer">FBI Active Shooter Guidance ↗</a>
+              </div>
+            </div>
+          </article>
 
           <!-- INJURY / MEDICAL -->
 
