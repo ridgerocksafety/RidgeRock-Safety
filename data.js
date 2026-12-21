@@ -12,7 +12,7 @@
 */
 
 const safetyHubData = {
-  lastUpdated: "December 14, 2026",
+  lastUpdated: "December 21, 2026",
   equipmentRedTagFormUrl: "https://forms.cloud.microsoft/r/GqmakNpn3X",
 
   quickLinks: [
@@ -404,6 +404,15 @@ const safetyHubData = {
       description: "Recognizing winter driving hazards, inspecting vehicles before travel, reducing speed, increasing following distance, and maintaining control of trucks and trailers on snowy or icy roads.",
       fileName: "2026-12-14 Toolbox Talk 030 - Winter Driving Safety.pdf",
       keywords: "winter driving snow ice black ice slippery roads vehicle safety traction tire chains following distance braking skid dump trucks trailers pre-trip inspection reduced visibility hazardous weather",
+      active: true
+    },
+    {
+      number: 31,
+      title: "Equipment Safety — Red Tag Procedures",
+      category: "Tools & Equipment",
+      description: "Identifying unsafe equipment, removing it from service, placing and documenting physical red tags, notifying appropriate personnel, and following authorized removal procedures.",
+      fileName: "2026-12-21 Toolbox Talk 031 - Red Tag Procedures.pdf",
+      keywords: "red tag equipment safety out of service unsafe equipment defects inspection physical tag trucks trailers heavy equipment tools shop notification authorization lockout tagout",
       active: true
     }
   ],
