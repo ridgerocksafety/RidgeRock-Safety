@@ -12,7 +12,7 @@
 */
 
 const safetyHubData = {
-  lastUpdated: "December 21, 2026",
+  lastUpdated: "December 28, 2026",
   equipmentRedTagFormUrl: "https://forms.cloud.microsoft/r/GqmakNpn3X",
 
   quickLinks: [
@@ -413,6 +413,15 @@ const safetyHubData = {
       description: "Identifying unsafe equipment, removing it from service, placing and documenting physical red tags, notifying appropriate personnel, and following authorized removal procedures.",
       fileName: "2026-12-21 Toolbox Talk 031 - Red Tag Procedures.pdf",
       keywords: "red tag equipment safety out of service unsafe equipment defects inspection physical tag trucks trailers heavy equipment tools shop notification authorization lockout tagout",
+      active: true
+    },
+    {
+      number: 32,
+      title: "Overhead Power Line Safety",
+      category: "Electrical Safety",
+      description: "Recognizing overhead power line hazards, informing everyone entering the jobsite, maintaining safe clearance, spotting equipment and trucks, and responding safely to power line contact.",
+      fileName: "2026-12-28 Toolbox Talk 032 - Overhead Power Line Safety.pdf",
+      keywords: "overhead power lines electrical safety electricity electrocution clearance spotting spotters dump trucks raised beds excavators cranes utility hazards emergency response",
       active: true
     }
   ],
