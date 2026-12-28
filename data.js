@@ -59,6 +59,15 @@ const safetyHubData = {
       active: true
     },
     {
+      title: "Employee Warning Form",
+      description: "Document verbal or written warnings issued to employees regarding safety, attendance, conduct, or other workplace concerns.",
+      url: "https://forms.cloud.microsoft/r/riAMymAF5t",
+      buttonText: "Open Warning Form",
+      icon: "W",
+      theme: "blue",
+      active: true
+    },
+    {
       title: "Report a Safety Concern",
       description: "Submit a general safety concern, unsafe condition, or recommendation for improvement.",
       url: "#",
@@ -67,25 +76,6 @@ const safetyHubData = {
       theme: "blue",
       active: true,
       disabled: true
-    },
-    {
-      title: "Safety Supply Request",
-      description: "Request PPE, safety equipment, signs, traffic control devices, or other safety-related items needed to perform work safely.",
-      url: "#",
-      buttonText: "Form Coming Soon",
-      icon: "E",
-      theme: "slate",
-      active: true,
-      disabled: true
-    },
-    {
-      title: "Employee Warning Form",
-      description: "Document verbal or written warnings issued to employees regarding safety, attendance, conduct, or other workplace concerns.",
-      url: "https://forms.cloud.microsoft/r/riAMymAF5t",
-      buttonText: "Open Warning Form",
-      icon: "W",
-      theme: "blue",
-      active: true
     }
   ],
 
