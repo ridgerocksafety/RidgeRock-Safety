@@ -77,6 +77,15 @@ const safetyHubData = {
       theme: "slate",
       active: true,
       disabled: true
+    },
+    {
+      title: "Employee Warning Form",
+      description: "Document verbal or written warnings issued to employees regarding safety, attendance, conduct, or other workplace concerns.",
+      url: "https://forms.cloud.microsoft/r/riAMymAF5t",
+      buttonText: "Open Warning Form",
+      icon: "W",
+      theme: "blue",
+      active: true
     }
   ],
 
@@ -462,6 +471,19 @@ const safetyHubData = {
   announcementPopupsEnabled: false,
 
   announcements: [
+    {
+      id: "employee-warning-form-launch",
+      title: "Employee Warning Form Now Available",
+      description: "Foremen and superintendents can now document verbal and written employee warnings directly through the Safety Hub.",
+      category: "New Resource",
+      buttonText: "Open Warning Form",
+      url: "https://forms.cloud.microsoft/r/riAMymAF5t",
+      active: true,
+      featured: true,
+      startDate: "2026-12-28",
+      endDate: "2027-01-10",
+      popup: false
+    },
     { id: "shop-equipment-launch", title: "New Shop & Equipment Safety Section", description: "Find red tag requirements, placement and removal procedures, and equipment reporting resources in one place.", category: "New Resource", buttonText: "Explore Shop & Equipment", url: "shop.html", active: true, featured: true, startDate: "2026-12-11", endDate: null, popup: false },
     {
       id: "training-video-library-launch",
